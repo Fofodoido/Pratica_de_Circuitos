@@ -1,0 +1,140 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity ULA_Serial is
+    Port (
+        CLK      : in  STD_LOGIC;        -- Clock da placa (50 MHz)
+        KEY0     : in  STD_LOGIC;        -- RESET (ativo em baixo)
+        KEY1     : in  STD_LOGIC;        -- Entrada serial de A (bit atual)
+        KEY2     : in  STD_LOGIC;        -- Entrada serial de B (bit atual)
+        KEY3     : in  STD_LOGIC;        -- Entrada serial de SS (bit atual)
+        LED0     : out STD_LOGIC;        -- c_out
+        LED1     : out STD_LOGIC;        -- over
+        LED2     : out STD_LOGIC;        -- Indicador de entrada em progresso
+        LED3     : out STD_LOGIC;        -- Confirmação de entrada completa
+        HEX0     : out STD_LOGIC_VECTOR(6 downto 0)  -- Display para F (resultado)
+    );
+end ULA_Serial;
+
+architecture Behavioral of ULA_Serial is
+    -- Registradores para armazenamento serial
+    signal A_reg, B_reg : STD_LOGIC_VECTOR(3 downto 0) := "0000";
+    signal SS_reg       : STD_LOGIC_VECTOR(1 downto 0) := "00";
+    signal bit_counter  : integer range 0 to 4 := 0;
+    signal F_result     : STD_LOGIC_VECTOR(3 downto 0);
+
+    -- Debouncer para os botões
+    signal KEY1_debounced, KEY2_debounced, KEY3_debounced : STD_LOGIC;
+begin
+    -- Processo para entrada serial
+    process(CLK, KEY0)
+    begin
+        if KEY0 = '0' then  -- Reset assíncrono
+            A_reg <= "0000";
+            B_reg <= "0000";
+            SS_reg <= "00";
+            bit_counter <= 0;
+            LED3 <= '0';
+        elsif rising_edge(CLK) then
+            -- Lógica de entrada serial para A (KEY1)
+            if KEY1_debounced = '0' and bit_counter < 4 then
+                A_reg <= A_reg(2 downto 0) & (not KEY1);  -- Inverte lógica do botão
+                bit_counter <= bit_counter + 1;
+                LED2 <= '1';  -- Pisca LED durante entrada
+            end if;
+
+            -- Lógica de entrada serial para B (KEY2)
+            if KEY2_debounced = '0' and bit_counter < 4 then
+                B_reg <= B_reg(2 downto 0) & (not KEY2);
+                bit_counter <= bit_counter + 1;
+                LED2 <= '1';
+            end if;
+
+            -- Lógica de entrada serial para SS (KEY3)
+            if KEY3_debounced = '0' and bit_counter < 2 then
+                SS_reg <= SS_reg(0) & (not KEY3);
+                bit_counter <= bit_counter + 1;
+                LED2 <= '1';
+            end if;
+
+            -- Confirmação de entrada completa
+            if bit_counter = 4 then
+                LED3 <= '1';  -- Todas as entradas foram inseridas
+                LED2 <= '0';
+            end if;
+        end if;
+    end process;
+
+    -- Lógica da ULA (igual à anterior, mas com registradores)
+    process(A_reg, B_reg, SS_reg)
+        variable A_signed, B_signed : SIGNED(4 downto 0);
+        variable result_signed : SIGNED(4 downto 0);
+    begin
+        case SS_reg is
+            when "00" =>  -- Soma
+                A_signed := signed('0' & A_reg);
+                B_signed := signed('0' & B_reg);
+                result_signed := A_signed + B_signed;
+                F_result <= std_logic_vector(result_signed(3 downto 0));
+                LED0 <= result_signed(4);  -- c_out
+                -- Detecção de overflow
+                LED1 <= (A_reg(3) and B_reg(3) and not F_result(3)) or 
+                       (not A_reg(3) and not B_reg(3) and F_result(3));
+            
+            when "01" =>  -- Subtração
+                A_signed := signed('0' & A_reg);
+                B_signed := signed('0' & B_reg);
+                result_signed := A_signed - B_signed;
+                F_result <= std_logic_vector(result_signed(3 downto 0));
+                LED0 <= result_signed(4);  -- c_out
+                -- Detecção de overflow
+                LED1 <= (A_reg(3) and not B_reg(3) and not F_result(3)) or 
+                       (not A_reg(3) and B_reg(3) and F_result(3));
+            
+            when "10" =>  -- AND lógico
+                F_result <= A_reg and B_reg;
+                LED0 <= '0';
+                LED1 <= '0';
+            
+            when "11" =>  -- OR lógico
+                F_result <= A_reg or B_reg;
+                LED0 <= '0';
+                LED1 <= '0';
+            
+            when others =>
+                F_result <= "0000";
+                LED0 <= '0';
+                LED1 <= '0';
+        end case;
+    end process;
+
+    -- Display de 7 segmentos para F_result
+    process(F_result)
+    begin
+        case F_result is
+            when "0000" => HEX0 <= "1000000";  -- 0
+            when "0001" => HEX0 <= "1111001";  -- 1
+            when "0010" => HEX0 <= "0100100";  -- 2
+            when "0011" => HEX0 <= "0110000";  -- 3
+            when "0100" => HEX0 <= "0011001";  -- 4
+            when "0101" => HEX0 <= "0010010";  -- 5
+            when "0110" => HEX0 <= "0000010";  -- 6
+            when "0111" => HEX0 <= "1111000";  -- 7
+            when "1000" => HEX0 <= "0000000";  -- 8
+            when "1001" => HEX0 <= "0010000";  -- 9
+            when "1010" => HEX0 <= "0001000";  -- A
+            when "1011" => HEX0 <= "0000011";  -- b
+            when "1100" => HEX0 <= "1000110";  -- C
+            when "1101" => HEX0 <= "0100001";  -- d
+            when "1110" => HEX0 <= "0000110";  -- E
+            when "1111" => HEX0 <= "0001110";  -- F
+            when others => HEX0 <= "1111111";  -- Apagado
+        end case;
+    end process;
+
+    -- Debouncer para os botões (opcional, mas recomendado)
+    debounce_KEY1: entity work.debouncer port map (CLK, KEY1, KEY1_debounced);
+    debounce_KEY2: entity work.debouncer port map (CLK, KEY2, KEY2_debounced);
+    debounce_KEY3: entity work.debouncer port map (CLK, KEY3, KEY3_debounced);
+end Behavioral;

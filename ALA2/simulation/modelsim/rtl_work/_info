@@ -1,0 +1,76 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\Davi_fga\Documents\QuartusII\ALA2\simulation\modelsim
+Ealarme_automotivo
+Z1 w1749522002
+Z2 DPx3 std 6 textio 0 22 5>J:;AW>W0[[dW0I6EN1Q0
+Z3 DPx4 ieee 14 std_logic_1164 0 22 5=aWaoGZSMWIcH0i^f`XF1
+Z4 dC:\Users\Davi_fga\Documents\QuartusII\ALA2\simulation\modelsim
+Z5 8C:/Users/Davi_fga/Documents/QuartusII/ALA2/Alarme_automotivo.vhd
+Z6 FC:/Users/Davi_fga/Documents/QuartusII/ALA2/Alarme_automotivo.vhd
+l0
+L4
+VNHb=MiSXadACEkJP`OD<?1
+Z7 OV;C;10.1d;51
+31
+Z8 !s108 1749522183.605000
+Z9 !s90 -reportprogress|300|-93|C:/Users/Davi_fga/Documents/QuartusII/ALA2/Alarme_automotivo.vhd|
+Z10 !s107 C:/Users/Davi_fga/Documents/QuartusII/ALA2/Alarme_automotivo.vhd|
+Z11 o-93 -O0
+Z12 tExplicit 1
+!s100 aiVaQ`Eb[UgEEol4_2J^l2
+!i10b 1
+Alogica
+R2
+R3
+Z13 DEx4 work 17 alarme_automotivo 0 22 NHb=MiSXadACEkJP`OD<?1
+l14
+L13
+Va8W1]UVX^J:7g>R6X@kRO0
+!s100 1D9=oPEG3kE[SXF;?;@ld3
+R7
+31
+R8
+R9
+R10
+R11
+R12
+!i10b 1
+Etb_alarme_automotivo
+Z14 w1749049342
+R2
+R3
+R4
+Z15 8C:/Users/Davi_fga/Documents/QuartusII/ALA2/TB_Alarme_automotivo.vhd
+Z16 FC:/Users/Davi_fga/Documents/QuartusII/ALA2/TB_Alarme_automotivo.vhd
+l0
+L4
+Vcmoo0`P>>=TQfRgT72d210
+!s100 l@`m:DZ79>Z_Q:`zll4G]3
+R7
+31
+!i10b 1
+Z17 !s108 1749522200.180000
+Z18 !s90 -reportprogress|300|-93|C:/Users/Davi_fga/Documents/QuartusII/ALA2/TB_Alarme_automotivo.vhd|
+Z19 !s107 C:/Users/Davi_fga/Documents/QuartusII/ALA2/TB_Alarme_automotivo.vhd|
+R11
+R12
+Asimulacao
+R13
+R2
+R3
+DEx4 work 20 tb_alarme_automotivo 0 22 cmoo0`P>>=TQfRgT72d210
+l9
+L7
+ViKf3NdTlU;YKHZ;O:a==<2
+!s100 YP_k3d3I<6Pabj<nWPXI60
+R7
+31
+!i10b 1
+R17
+R18
+R19
+R11
+R12

@@ -1,0 +1,80 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\Davi_fga\Documents\QuartusII\EXP08_2\simulation\modelsim
+Etb_ula2
+Z1 w1751327154
+Z2 DPx4 ieee 11 numeric_std 0 22 O3PF8EB`?j9=z7KT`fn941
+Z3 DPx3 std 6 textio 0 22 5>J:;AW>W0[[dW0I6EN1Q0
+Z4 DPx4 ieee 14 std_logic_1164 0 22 5=aWaoGZSMWIcH0i^f`XF1
+Z5 dC:\Users\Davi_fga\Documents\QuartusII\EXP08_2\simulation\modelsim
+Z6 8C:/Users/Davi_fga/Documents/QuartusII/EXP08_2/tb_ula2.vhd
+Z7 FC:/Users/Davi_fga/Documents/QuartusII/EXP08_2/tb_ula2.vhd
+l0
+L5
+VLHR4jO4=ZHgS0A^P:7JIR1
+!s100 R0d_`gmdmL<fF1mL8eGQJ1
+Z8 OV;C;10.1d;51
+31
+!i10b 1
+Z9 !s108 1751410673.105000
+Z10 !s90 -reportprogress|300|-93|C:/Users/Davi_fga/Documents/QuartusII/EXP08_2/tb_ula2.vhd|
+Z11 !s107 C:/Users/Davi_fga/Documents/QuartusII/EXP08_2/tb_ula2.vhd|
+Z12 o-93 -O0
+Z13 tExplicit 1
+Asim
+Z14 DEx4 work 4 ula2 0 22 WICEJ38b5SjoXd8DGXSjc2
+R2
+R3
+R4
+DEx4 work 7 tb_ula2 0 22 LHR4jO4=ZHgS0A^P:7JIR1
+l67
+L8
+V5PKJNIFLUR;flKK`SUT2j3
+!s100 ez3[58;>1hZRg1YAFXFG02
+R8
+31
+!i10b 1
+R9
+R10
+R11
+R12
+R13
+Eula2
+R1
+R2
+R3
+R4
+R5
+Z15 8C:/Users/Davi_fga/Documents/QuartusII/EXP08_2/ula2.vhd
+Z16 FC:/Users/Davi_fga/Documents/QuartusII/EXP08_2/ula2.vhd
+l0
+L5
+VWICEJ38b5SjoXd8DGXSjc2
+R8
+31
+Z17 !s108 1751410646.252000
+Z18 !s90 -reportprogress|300|-93|C:/Users/Davi_fga/Documents/QuartusII/EXP08_2/ula2.vhd|
+Z19 !s107 C:/Users/Davi_fga/Documents/QuartusII/EXP08_2/ula2.vhd|
+R12
+R13
+!s100 BzbKmUTU5dTkVnf>XoL@]0
+!i10b 1
+Artl
+R2
+R3
+R4
+R14
+l53
+L21
+V@GhVX=Z2kgYG?n;QSH?QZ2
+!s100 7zZYO7]1]d;bVU59c9OGk3
+R8
+31
+R17
+R18
+R19
+R12
+R13
+!i10b 1

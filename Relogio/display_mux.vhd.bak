@@ -1,0 +1,55 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity display_mux is
+    port (
+        clk        : in std_logic;
+        min        : in std_logic_vector(3 downto 0);
+        sec_tens   : in std_logic_vector(3 downto 0);
+        sec_units  : in std_logic_vector(3 downto 0);
+        seg        : out std_logic_vector(6 downto 0);
+        an         : out std_logic_vector(2 downto 0)
+    );
+end entity;
+
+architecture behavioral of display_mux is
+    signal mux_sel : unsigned(1 downto 0) := "00";
+    signal digit : std_logic_vector(3 downto 0);
+    component seven_seg_decoder
+        port (
+            bcd : in std_logic_vector(3 downto 0);
+            seg : out std_logic_vector(6 downto 0)
+        );
+    end component;
+begin
+    process(clk)
+    begin
+        if rising_edge(clk) then
+            mux_sel <= mux_sel + 1;
+        end if;
+    end process;
+
+    process(mux_sel)
+    begin
+        case mux_sel is
+            when "00" =>
+                digit <= sec_units;
+                an <= "110";
+            when "01" =>
+                digit <= sec_tens;
+                an <= "101";
+            when "10" =>
+                digit <= min;
+                an <= "011";
+            when others =>
+                digit <= "0000";
+                an <= "111";
+        end case;
+    end process;
+
+    decoder_inst: seven_seg_decoder port map (
+        bcd => digit,
+        seg => seg
+    );
+end architecture;

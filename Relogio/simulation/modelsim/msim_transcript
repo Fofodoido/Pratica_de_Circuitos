@@ -1,0 +1,115 @@
+# Reading C:/altera/13.0sp1/modelsim_ase/tcl/vsim/pref.tcl 
+# do top_run_msim_rtl_vhdl.do 
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Copying C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# ** Warning: Copied C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini.
+#          Updated modelsim.ini.
+# 
+# vcom -93 -work work {C:/Users/Davi_fga/Documents/QuartusII/Relogio/clock_divider.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity clock_divider
+# -- Compiling architecture behavioral of clock_divider
+# vcom -93 -work work {C:/Users/Davi_fga/Documents/QuartusII/Relogio/seven_seg_decoder.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity seven_seg_decoder
+# -- Compiling architecture behavioral of seven_seg_decoder
+# vcom -93 -work work {C:/Users/Davi_fga/Documents/QuartusII/Relogio/timer.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity timer
+# -- Compiling architecture behavioral of timer
+# vcom -93 -work work {C:/Users/Davi_fga/Documents/QuartusII/Relogio/display_mux.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity display_mux
+# -- Compiling architecture behavioral of display_mux
+# vcom -93 -work work {C:/Users/Davi_fga/Documents/QuartusII/Relogio/top.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity top
+# -- Compiling architecture structural of top
+# 
+vcom -93 C:/Users/Davi_fga/Documents/QuartusII/Relogio/top.vhd
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity top
+# -- Compiling architecture structural of top
+vcom -93 C:/Users/Davi_fga/Documents/QuartusII/Relogio/clock_divider.vhd
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity clock_divider
+# -- Compiling architecture behavioral of clock_divider
+vcom -93 C:/Users/Davi_fga/Documents/QuartusII/Relogio/display_mux.vhd
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity display_mux
+# -- Compiling architecture behavioral of display_mux
+vcom -93 C:/Users/Davi_fga/Documents/QuartusII/Relogio/seven_seg_decoder.vhd
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity seven_seg_decoder
+# -- Compiling architecture behavioral of seven_seg_decoder
+vcom -93 C:/Users/Davi_fga/Documents/QuartusII/Relogio/timer.vhd
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity timer
+# -- Compiling architecture behavioral of timer
+vcom -93 C:/Users/Davi_fga/Documents/QuartusII/Relogio/top_tb.vhd
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity top_tb
+# -- Compiling architecture sim of top_tb
+# -- Loading entity top
+vsim work.top_tb
+# vsim work.top_tb 
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.top_tb(sim)
+# Loading work.top(structural)
+# Loading work.clock_divider(behavioral)
+# Loading work.timer(behavioral)
+# Loading work.display_mux(behavioral)
+# Loading work.seven_seg_decoder(behavioral)
+add wave *
+run 1000 ns
+run 10000 ns

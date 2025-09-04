@@ -1,0 +1,142 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+
+entity ULA_Serial_tb is
+end ULA_Serial_tb;
+
+architecture Behavioral of ULA_Serial_tb is
+    component ULA_Serial
+        Port (
+            CLK      : in  STD_LOGIC;
+            KEY0     : in  STD_LOGIC;
+            KEY1     : in  STD_LOGIC;
+            KEY2     : in  STD_LOGIC;
+            KEY3     : in  STD_LOGIC;
+            LED0     : out STD_LOGIC;
+            LED1     : out STD_LOGIC;
+            LED2     : out STD_LOGIC;
+            LED3     : out STD_LOGIC;
+            HEX0     : out STD_LOGIC_VECTOR(6 downto 0)
+        );
+    end component;
+
+    -- Sinais de entrada
+    signal CLK      : STD_LOGIC := '0';
+    signal KEY0     : STD_LOGIC := '1';  -- Reset inativo (ativo baixo)
+    signal KEY1     : STD_LOGIC := '1';  -- Botão A
+    signal KEY2     : STD_LOGIC := '1';  -- Botão B
+    signal KEY3     : STD_LOGIC := '1';  -- Botão SS
+    
+    -- Sinais de saída
+    signal LED0     : STD_LOGIC;
+    signal LED1     : STD_LOGIC;
+    signal LED2     : STD_LOGIC;
+    signal LED3     : STD_LOGIC;
+    signal HEX0     : STD_LOGIC_VECTOR(6 downto 0);
+    
+    -- Clock period
+    constant CLK_period : time := 20 ns;  -- 50 MHz
+
+begin
+    uut: ULA_Serial port map (
+        CLK  => CLK,
+        KEY0 => KEY0,
+        KEY1 => KEY1,
+        KEY2 => KEY2,
+        KEY3 => KEY3,
+        LED0 => LED0,
+        LED1 => LED1,
+        LED2 => LED2,
+        LED3 => LED3,
+        HEX0 => HEX0
+    );
+
+    -- Clock process
+    CLK_process: process
+    begin
+        CLK <= '0';
+        wait for CLK_period/2;
+        CLK <= '1';
+        wait for CLK_period/2;
+    end process;
+
+    -- Stimulus process
+    stim_proc: process
+        -- Procedimento para simular pressionamento de botão
+        procedure press_button(signal btn: out STD_LOGIC; duration: time) is
+        begin
+            btn <= '0';
+            wait for duration;
+            btn <= '1';
+            wait for 100 ns;
+        end procedure;
+        
+        -- Procedimento para inserir valor serial
+        procedure enter_serial(
+            signal btn: out STD_LOGIC; 
+            value: STD_LOGIC_VECTOR; 
+            bit_count: integer) is
+        begin
+            for i in value'high downto (value'high - bit_count + 1) loop
+                press_button(btn, 50 ns);  -- Simula pressionamento
+                wait for 200 ns;          -- Espera entre bits
+            end loop;
+        end procedure;
+    begin
+        -- Inicialização
+        wait for 100 ns;
+        
+        -- Teste 1: Reset
+        press_button(KEY0, 100 ns);
+        wait for 200 ns;
+        
+        -- Teste 2: Soma 5 + 3 (0101 + 0011)
+        -- Insere A = "0101"
+        enter_serial(KEY1, "0101", 4);
+        -- Insere B = "0011"
+        enter_serial(KEY2, "0011", 4);
+        -- Insere SS = "00" (soma)
+        enter_serial(KEY3, "00", 2);
+        wait for 500 ns;
+        
+        -- Verifica resultado (5+3=8)
+        assert HEX0 = "0000000"  -- Código para '8'
+            report "Erro na soma 5+3" severity error;
+        
+        -- Teste 3: Subtração 7 - 2 (0111 - 0010)
+        press_button(KEY0, 100 ns);  -- Reset
+        wait for 200 ns;
+        enter_serial(KEY1, "0111", 4);  -- A = 7
+        enter_serial(KEY2, "0010", 4);  -- B = 2
+        enter_serial(KEY3, "01", 2);    -- SS = subtração
+        wait for 500 ns;
+        
+        assert HEX0 = "0010010"  -- Código para '5'
+            report "Erro na subtração 7-2" severity error;
+        
+        -- Teste 4: AND lógico (1100 AND 1010)
+        press_button(KEY0, 100 ns);
+        wait for 200 ns;
+        enter_serial(KEY1, "1100", 4);
+        enter_serial(KEY2, "1010", 4);
+        enter_serial(KEY3, "10", 2);  -- SS = AND
+        wait for 500 ns;
+        
+        assert HEX0 = "0001000"  -- Código para 'A' (resultado 1000 = 8)
+            report "Erro no AND lógico" severity error;
+        
+        -- Teste 5: Overflow na soma (7 + 1)
+        press_button(KEY0, 100 ns);
+        wait for 200 ns;
+        enter_serial(KEY1, "0111", 4);  -- A = 7
+        enter_serial(KEY2, "0001", 4);  -- B = 1
+        enter_serial(KEY3, "00", 2);    -- SS = soma
+        wait for 500 ns;
+        
+        assert LED1 = '1'  -- Overflow deve estar ativo
+            report "Falha na detecção de overflow" severity error;
+        
+        wait;
+    end process;
+end Behavioral;

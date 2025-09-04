@@ -1,0 +1,13 @@
+transcript on
+if {[file exists rtl_work]} {
+	vdel -lib rtl_work -all
+}
+vlib rtl_work
+vmap work rtl_work
+
+vcom -93 -work work {F:/Projetos Quartus/Relogio/clock_divider.vhd}
+vcom -93 -work work {F:/Projetos Quartus/Relogio/seven_seg_decoder.vhd}
+vcom -93 -work work {F:/Projetos Quartus/Relogio/timer.vhd}
+vcom -93 -work work {F:/Projetos Quartus/Relogio/display_mux.vhd}
+vcom -93 -work work {F:/Projetos Quartus/Relogio/top.vhd}
+

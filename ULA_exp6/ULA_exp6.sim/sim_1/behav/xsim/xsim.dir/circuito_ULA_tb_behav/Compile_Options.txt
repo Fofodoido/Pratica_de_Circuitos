@@ -1,0 +1,1 @@
+--incr --debug "typical" --relax --mt "2" -L "xil_defaultlib" -L "secureip" --snapshot "circuito_ULA_tb_behav" "xil_defaultlib.circuito_ULA_tb" -log "elaborate.log" 

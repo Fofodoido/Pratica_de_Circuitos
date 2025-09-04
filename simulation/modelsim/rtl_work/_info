@@ -1,0 +1,75 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\Davi_fga\Documents\QuartusII\simulation\modelsim
+Edetectordeprioridade
+Z1 w1748436162
+Z2 DPx3 std 6 textio 0 22 5>J:;AW>W0[[dW0I6EN1Q0
+Z3 DPx4 ieee 14 std_logic_1164 0 22 5=aWaoGZSMWIcH0i^f`XF1
+Z4 dC:\Users\Davi_fga\Documents\QuartusII\simulation\modelsim
+Z5 8C:/Users/Davi_fga/Documents/QuartusII/DetectordePrioridade.vhd
+Z6 FC:/Users/Davi_fga/Documents/QuartusII/DetectordePrioridade.vhd
+l0
+L4
+VNBkAZgjYPn8[nXnBB9Nk;1
+Z7 OV;C;10.1d;51
+31
+Z8 !s108 1748436330.540000
+Z9 !s90 -reportprogress|300|-93|C:/Users/Davi_fga/Documents/QuartusII/DetectordePrioridade.vhd|
+Z10 !s107 C:/Users/Davi_fga/Documents/QuartusII/DetectordePrioridade.vhd|
+Z11 o-93 -O0
+Z12 tExplicit 1
+!s100 CQdm>g]2^jX:9ZF3PdL[n2
+!i10b 1
+Abehavior
+R2
+R3
+DEx4 work 20 detectordeprioridade 0 22 NBkAZgjYPn8[nXnBB9Nk;1
+l18
+L16
+V8[Z7K32H@LaSJD^e_i2De0
+!s100 0N<6MhWUFzkWlcoRUBMjR1
+R7
+31
+R8
+R9
+R10
+R11
+R12
+!i10b 1
+Etb_detectordeprioridade
+Z13 w1748434899
+R2
+R3
+R4
+Z14 8C:/Users/Davi_fga/Documents/QuartusII/tb_DetectordePrioridade.vhd
+Z15 FC:/Users/Davi_fga/Documents/QuartusII/tb_DetectordePrioridade.vhd
+l0
+L3
+VN[5?7hC7RW[D;53jOzh0a0
+!s100 6PkS=>8?0^1bXAhT18oBc3
+R7
+31
+!i10b 1
+Z16 !s108 1748436337.179000
+Z17 !s90 -reportprogress|300|-93|C:/Users/Davi_fga/Documents/QuartusII/tb_DetectordePrioridade.vhd|
+Z18 !s107 C:/Users/Davi_fga/Documents/QuartusII/tb_DetectordePrioridade.vhd|
+R11
+R12
+Abehavior
+R2
+R3
+DEx4 work 23 tb_detectordeprioridade 0 22 N[5?7hC7RW[D;53jOzh0a0
+l24
+L5
+VPg>I3`9gWDm?zFL0zlW3X3
+!s100 1A40[inND968WmEcHmlPW2
+R7
+31
+!i10b 1
+R16
+R17
+R18
+R11
+R12

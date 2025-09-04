@@ -1,0 +1,14 @@
+#-----------------------------------------------------------
+# Vivado v2023.2 (64-bit)
+# SW Build 4029153 on Fri Oct 13 20:14:34 MDT 2023
+# IP Build 4028589 on Sat Oct 14 00:45:43 MDT 2023
+# SharedData Build 4025554 on Tue Oct 10 17:18:54 MDT 2023
+# Start of session at: Wed Jun  5 15:59:02 2024
+# Process ID: 19436
+# Current directory: C:/Users/felip/Desktop/Trabalhos_Vivado/ULA_exp6/ULA_exp6.runs/impl_1
+# Command line: vivado.exe -log ULA_exp6.vdi -applog -product Vivado -messageDb vivado.pb -mode batch -source ULA_exp6.tcl -notrace
+# Log file: C:/Users/felip/Desktop/Trabalhos_Vivado/ULA_exp6/ULA_exp6.runs/impl_1/ULA_exp6.vdi
+# Journal file: C:/Users/felip/Desktop/Trabalhos_Vivado/ULA_exp6/ULA_exp6.runs/impl_1\vivado.jou
+# Running On: Felipe_Castro, OS: Windows, CPU Frequency: 3302 MHz, CPU Physical cores: 4, Host memory: 16952 MB
+#-----------------------------------------------------------
+source ULA_exp6.tcl -notrace

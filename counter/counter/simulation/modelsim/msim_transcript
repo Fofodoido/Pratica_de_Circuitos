@@ -1,0 +1,111 @@
+# Reading F:/altera/13.0sp1/modelsim_ase/tcl/vsim/pref.tcl 
+# do counter_4_run_msim_rtl_vhdl.do 
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Copying F:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# ** Warning: Copied F:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini.
+#          Updated modelsim.ini.
+# 
+# vcom -93 -work work {F:/Projetos Quartus/counter/counter_4.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity counter_4_digt
+# -- Compiling architecture rtl of counter_4_digt
+# vcom -93 -work work {F:/Projetos Quartus/counter/counter.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity counter
+# -- Compiling architecture rtl of counter
+# vcom -93 -work work {F:/Projetos Quartus/counter/bcd_seven_seg.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity bcd_seven_seg
+# -- Compiling architecture rtl of bcd_seven_seg
+# vcom -93 -work work {F:/Projetos Quartus/counter/four_digit_mux.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity four_digit_mux
+# -- Compiling architecture arch of four_digit_mux
+# 
+vcom -93 "F:/Projetos Quartus/counter/counter.vhd"
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity counter
+# -- Compiling architecture rtl of counter
+vcom -93 "F:/Projetos Quartus/counter/counter_4.vhd"
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity counter_4_digt
+# -- Compiling architecture rtl of counter_4_digt
+vcom -93 "F:/Projetos Quartus/counter/bcd_seven_seg.vhd"
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity bcd_seven_seg
+# -- Compiling architecture rtl of bcd_seven_seg
+vcom -93 "F:/Projetos Quartus/counter/four_digit_mux.vhd"
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package std_logic_arith
+# -- Loading package STD_LOGIC_UNSIGNED
+# -- Compiling entity four_digit_mux
+# -- Compiling architecture arch of four_digit_mux
+vcom -93 "F:/Projetos Quartus/counter/counter_4_digt_tb.vhd"
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# ** Error: (vcom-7) Failed to open design unit file "F:/Projetos Quartus/counter/counter_4_digt_tb.vhd" in read mode.
+# 
+# No such file or directory. (errno = ENOENT)
+# F:/altera/13.0sp1/modelsim_ase/win32aloem/vcom failed.
+vcom -93 "F:/Projetos Quartus/counter/counter_4_digit_tb.vhd"
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity counter_4_digit_tb
+# -- Compiling architecture sim of counter_4_digit_tb
+# -- Loading entity counter
+vsim work.counter_4_digit_tb
+# vsim work.counter_4_digit_tb 
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.counter_4_digit_tb(sim)
+# Loading work.counter(rtl)
+add wave *
+run 10000 ms
+add wave -r *
+
+run 10 ms
+
+run 2000 ms
+# Break key hit 
+# Break in Architecture sim at F:/Projetos Quartus/counter/counter_4_digit_tb.vhd line 25

@@ -1,0 +1,226 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\Davi_fga\Documents\QuartusII\Relogio\simulation\modelsim
+Eclock_divider
+Z1 w1749607494
+Z2 DPx4 ieee 11 numeric_std 0 22 O3PF8EB`?j9=z7KT`fn941
+Z3 DPx3 std 6 textio 0 22 5>J:;AW>W0[[dW0I6EN1Q0
+Z4 DPx4 ieee 14 std_logic_1164 0 22 5=aWaoGZSMWIcH0i^f`XF1
+Z5 dC:\Users\Davi_fga\Documents\QuartusII\Relogio\simulation\modelsim
+Z6 8C:/Users/Davi_fga/Documents/QuartusII/Relogio/clock_divider.vhd
+Z7 FC:/Users/Davi_fga/Documents/QuartusII/Relogio/clock_divider.vhd
+l0
+L5
+Vc51kMk4Wcki>ikD6SF?N?3
+Z8 OV;C;10.1d;51
+31
+Z9 !s108 1749644720.546000
+Z10 !s90 -reportprogress|300|-93|C:/Users/Davi_fga/Documents/QuartusII/Relogio/clock_divider.vhd|
+Z11 !s107 C:/Users/Davi_fga/Documents/QuartusII/Relogio/clock_divider.vhd|
+Z12 o-93 -O0
+Z13 tExplicit 1
+!s100 KJ04nB8J;S:I0Rnzi0CL`3
+!i10b 1
+Abehavioral
+R2
+R3
+R4
+DEx4 work 13 clock_divider 0 22 c51kMk4Wcki>ikD6SF?N?3
+l16
+L13
+V3n60OQ;>Q2?kNd6EK[JnP2
+R8
+31
+R9
+R10
+R11
+R12
+R13
+!s100 >m@N8=nL1^:92;j_Iol<j1
+!i10b 1
+Edisplay_mux
+Z14 w1749607580
+R2
+R3
+R4
+R5
+Z15 8C:/Users/Davi_fga/Documents/QuartusII/Relogio/display_mux.vhd
+Z16 FC:/Users/Davi_fga/Documents/QuartusII/Relogio/display_mux.vhd
+l0
+L5
+Vk501=QJi07eiSoaNAOB=g1
+R8
+31
+Z17 !s108 1749644728.271000
+Z18 !s90 -reportprogress|300|-93|C:/Users/Davi_fga/Documents/QuartusII/Relogio/display_mux.vhd|
+Z19 !s107 C:/Users/Davi_fga/Documents/QuartusII/Relogio/display_mux.vhd|
+R12
+R13
+!s100 Hb_QZVhdfK0BeI2?^6bU71
+!i10b 1
+Abehavioral
+R2
+R3
+R4
+DEx4 work 11 display_mux 0 22 k501=QJi07eiSoaNAOB=g1
+l25
+L16
+VoU>H@FOC5<_XflKenm?ST1
+R8
+31
+R17
+R18
+R19
+R12
+R13
+!s100 QKDJ:OzNiLF7E25e;1ln`3
+!i10b 1
+Eseven_seg_decoder
+Z20 w1749607531
+R2
+R3
+R4
+R5
+Z21 8C:/Users/Davi_fga/Documents/QuartusII/Relogio/seven_seg_decoder.vhd
+Z22 FC:/Users/Davi_fga/Documents/QuartusII/Relogio/seven_seg_decoder.vhd
+l0
+L5
+V9@^eT6o?;bQNbHKQKXb?g1
+R8
+31
+Z23 !s108 1749644739.428000
+Z24 !s90 -reportprogress|300|-93|C:/Users/Davi_fga/Documents/QuartusII/Relogio/seven_seg_decoder.vhd|
+Z25 !s107 C:/Users/Davi_fga/Documents/QuartusII/Relogio/seven_seg_decoder.vhd|
+R12
+R13
+!s100 cDzT:B>l;4]j_eQWbHagh1
+!i10b 1
+Abehavioral
+R2
+R3
+R4
+DEx4 work 17 seven_seg_decoder 0 22 9@^eT6o?;bQNbHKQKXb?g1
+l13
+L12
+V8Bkfhj2>KF;elC[2NB[GS0
+R8
+31
+R23
+R24
+R25
+R12
+R13
+!s100 7D<>l>`<XC>1@[9@e_N1=3
+!i10b 1
+Etimer
+Z26 w1749607553
+R2
+R3
+R4
+R5
+Z27 8C:/Users/Davi_fga/Documents/QuartusII/Relogio/timer.vhd
+Z28 FC:/Users/Davi_fga/Documents/QuartusII/Relogio/timer.vhd
+l0
+L5
+Vgf?o;?n6Fk1mU2^9LlKn>2
+R8
+31
+Z29 !s108 1749644756.930000
+Z30 !s90 -reportprogress|300|-93|C:/Users/Davi_fga/Documents/QuartusII/Relogio/timer.vhd|
+Z31 !s107 C:/Users/Davi_fga/Documents/QuartusII/Relogio/timer.vhd|
+R12
+R13
+!s100 4eJ_NhhYaNgM]KI9Dk4<:3
+!i10b 1
+Abehavioral
+R2
+R3
+R4
+DEx4 work 5 timer 0 22 gf?o;?n6Fk1mU2^9LlKn>2
+l20
+L17
+V5LD4eINE^QzXZjND68UJ`1
+!s100 cJVSCP5KoTMVVS]=956Ih0
+R8
+31
+R29
+R30
+R31
+R12
+R13
+!i10b 1
+Etop
+Z32 w1749607632
+R3
+R4
+R5
+Z33 8C:/Users/Davi_fga/Documents/QuartusII/Relogio/top.vhd
+Z34 FC:/Users/Davi_fga/Documents/QuartusII/Relogio/top.vhd
+l0
+L4
+VdG689oZJaUeF3<j>5n;B20
+R8
+31
+Z35 !s108 1749644694.078000
+Z36 !s90 -reportprogress|300|-93|C:/Users/Davi_fga/Documents/QuartusII/Relogio/top.vhd|
+Z37 !s107 C:/Users/Davi_fga/Documents/QuartusII/Relogio/top.vhd|
+R12
+R13
+!s100 EO?eSdFDY?9EbfS1H=MbB1
+!i10b 1
+Astructural
+R3
+R4
+Z38 DEx4 work 3 top 0 22 dG689oZJaUeF3<j>5n;B20
+l39
+L15
+VoYeYef[=R>F1of`SmKkF]3
+R8
+31
+R35
+R36
+R37
+R12
+R13
+!s100 X2CC;H]eD9XkoP7C9KX?>1
+!i10b 1
+Etop_tb
+Z39 w1749607772
+R2
+R3
+R4
+R5
+Z40 8C:/Users/Davi_fga/Documents/QuartusII/Relogio/top_tb.vhd
+Z41 FC:/Users/Davi_fga/Documents/QuartusII/Relogio/top_tb.vhd
+l0
+L5
+V_OAUJz8DZ]Jn1C[W98hS52
+!s100 [[=21AjEXTLDX:7SFUG800
+R8
+31
+!i10b 1
+Z42 !s108 1749644781.655000
+Z43 !s90 -reportprogress|300|-93|C:/Users/Davi_fga/Documents/QuartusII/Relogio/top_tb.vhd|
+Z44 !s107 C:/Users/Davi_fga/Documents/QuartusII/Relogio/top_tb.vhd|
+R12
+R13
+Asim
+R38
+R2
+R3
+R4
+DEx4 work 6 top_tb 0 22 _OAUJz8DZ]Jn1C[W98hS52
+l19
+L8
+VM7]]Q_`HSl_H;X2]M0zUL2
+!s100 b=domlBGV9On[C3kMLd6P1
+R8
+31
+!i10b 1
+R42
+R43
+R44
+R12
+R13

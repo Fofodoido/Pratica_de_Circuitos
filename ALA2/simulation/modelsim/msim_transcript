@@ -1,0 +1,53 @@
+# Reading C:/altera/13.0sp1/modelsim_ase/tcl/vsim/pref.tcl 
+# do Alarme_automotivo_run_msim_rtl_vhdl.do 
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Copying C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# ** Warning: Copied C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini.
+#          Updated modelsim.ini.
+# 
+# vcom -93 -work work {C:/Users/Davi_fga/Documents/QuartusII/ALA2/Alarme_automotivo.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Alarme_automotivo
+# -- Compiling architecture Logica of Alarme_automotivo
+# 
+vcom -93 C:/Users/Davi_fga/Documents/QuartusII/ALA2/Alarme_automotivo.vhd
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Alarme_automotivo
+# -- Compiling architecture Logica of Alarme_automotivo
+vcom -93 C:/Users/Davi_fga/Documents/QuartusII/ALA2/TB_Alarme_automotivo.vhd
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity TB_Alarme_automotivo
+# -- Compiling architecture Simulacao of TB_Alarme_automotivo
+# -- Loading entity Alarme_automotivo
+vsim work.TB_Alarme_automotivo
+# vsim work.TB_Alarme_automotivo 
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading work.tb_alarme_automotivo(simulacao)
+# Loading work.alarme_automotivo(logica)
+add wave *
+# ** Warning: (vsim-WLF-5000) WLF file currently in use: vsim.wlf
+# 
+#           File in use by: Davi_fga  Hostname: DAVI-MACHINE  ProcessID: 24128
+# 
+#           Attempting to use alternate WLF file "./wlftyznvhm".
+# ** Warning: (vsim-WLF-5001) Could not open WLF file: vsim.wlf
+# 
+#           Using alternate file: ./wlftyznvhm
+# 
+run 100 ns

@@ -1,0 +1,37 @@
+|Exp08
+CLK => op_mode[0].CLK
+CLK => op_mode[1].CLK
+CLK => reg_B[0].CLK
+CLK => reg_B[1].CLK
+CLK => reg_B[2].CLK
+CLK => reg_B[3].CLK
+CLK => reg_A[0].CLK
+CLK => reg_A[1].CLK
+CLK => reg_A[2].CLK
+CLK => reg_A[3].CLK
+CLK => db_reset.CLK
+CLK => prev_reset.CLK
+CLK => db_SS.CLK
+CLK => prev_SS.CLK
+CLK => db_B.CLK
+CLK => prev_B.CLK
+CLK => db_A.CLK
+CLK => prev_A.CLK
+RESET => prev_reset.DATAIN
+RESET => process_0.IN1
+A => prev_A.DATAIN
+A => process_0.IN1
+B => prev_B.DATAIN
+B => process_0.IN1
+SS => prev_SS.DATAIN
+SS => process_0.IN1
+F[0] <= F.DB_MAX_OUTPUT_PORT_TYPE
+F[1] <= F.DB_MAX_OUTPUT_PORT_TYPE
+F[2] <= F.DB_MAX_OUTPUT_PORT_TYPE
+F[3] <= F.DB_MAX_OUTPUT_PORT_TYPE
+c_out <= c_out.DB_MAX_OUTPUT_PORT_TYPE
+over <= Mux0.DB_MAX_OUTPUT_PORT_TYPE
+S1 <= op_mode[1].DB_MAX_OUTPUT_PORT_TYPE
+S0 <= op_mode[0].DB_MAX_OUTPUT_PORT_TYPE
+
+

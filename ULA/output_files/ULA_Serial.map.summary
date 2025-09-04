@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Mon Jun 23 14:17:57 2025
+Quartus II 32-bit Version : 13.0.1 Build 232 06/12/2013 SP 1 SJ Web Edition
+Revision Name : ULA_Serial
+Top-level Entity Name : ULA_Serial
+Family : Cyclone IV E
+Total logic elements : 80
+    Total combinational functions : 77
+    Dedicated logic registers : 29
+Total registers : 29
+Total pins : 13
+Total virtual pins : 0
+Total memory bits : 0
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

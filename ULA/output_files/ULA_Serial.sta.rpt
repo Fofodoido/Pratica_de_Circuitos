@@ -1,0 +1,1720 @@
+TimeQuest Timing Analyzer report for ULA_Serial
+Mon Jun 23 14:18:14 2025
+Quartus II 32-bit Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. TimeQuest Timing Analyzer Summary
+  3. Parallel Compilation
+  4. Clocks
+  5. Slow 1200mV 85C Model Fmax Summary
+  6. Timing Closure Recommendations
+  7. Slow 1200mV 85C Model Setup Summary
+  8. Slow 1200mV 85C Model Hold Summary
+  9. Slow 1200mV 85C Model Recovery Summary
+ 10. Slow 1200mV 85C Model Removal Summary
+ 11. Slow 1200mV 85C Model Minimum Pulse Width Summary
+ 12. Slow 1200mV 85C Model Setup: 'CLK'
+ 13. Slow 1200mV 85C Model Hold: 'CLK'
+ 14. Slow 1200mV 85C Model Minimum Pulse Width: 'CLK'
+ 15. Setup Times
+ 16. Hold Times
+ 17. Clock to Output Times
+ 18. Minimum Clock to Output Times
+ 19. Slow 1200mV 85C Model Metastability Report
+ 20. Slow 1200mV 0C Model Fmax Summary
+ 21. Slow 1200mV 0C Model Setup Summary
+ 22. Slow 1200mV 0C Model Hold Summary
+ 23. Slow 1200mV 0C Model Recovery Summary
+ 24. Slow 1200mV 0C Model Removal Summary
+ 25. Slow 1200mV 0C Model Minimum Pulse Width Summary
+ 26. Slow 1200mV 0C Model Setup: 'CLK'
+ 27. Slow 1200mV 0C Model Hold: 'CLK'
+ 28. Slow 1200mV 0C Model Minimum Pulse Width: 'CLK'
+ 29. Setup Times
+ 30. Hold Times
+ 31. Clock to Output Times
+ 32. Minimum Clock to Output Times
+ 33. Slow 1200mV 0C Model Metastability Report
+ 34. Fast 1200mV 0C Model Setup Summary
+ 35. Fast 1200mV 0C Model Hold Summary
+ 36. Fast 1200mV 0C Model Recovery Summary
+ 37. Fast 1200mV 0C Model Removal Summary
+ 38. Fast 1200mV 0C Model Minimum Pulse Width Summary
+ 39. Fast 1200mV 0C Model Setup: 'CLK'
+ 40. Fast 1200mV 0C Model Hold: 'CLK'
+ 41. Fast 1200mV 0C Model Minimum Pulse Width: 'CLK'
+ 42. Setup Times
+ 43. Hold Times
+ 44. Clock to Output Times
+ 45. Minimum Clock to Output Times
+ 46. Fast 1200mV 0C Model Metastability Report
+ 47. Multicorner Timing Analysis Summary
+ 48. Setup Times
+ 49. Hold Times
+ 50. Clock to Output Times
+ 51. Minimum Clock to Output Times
+ 52. Board Trace Model Assignments
+ 53. Input Transition Times
+ 54. Signal Integrity Metrics (Slow 1200mv 0c Model)
+ 55. Signal Integrity Metrics (Slow 1200mv 85c Model)
+ 56. Signal Integrity Metrics (Fast 1200mv 0c Model)
+ 57. Setup Transfers
+ 58. Hold Transfers
+ 59. Report TCCS
+ 60. Report RSKM
+ 61. Unconstrained Paths
+ 62. TimeQuest Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2013 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, Altera MegaCore Function License 
+Agreement, or other applicable license agreement, including, 
+without limitation, that your use is for the sole purpose of 
+programming logic devices manufactured by Altera and sold by 
+Altera or its authorized distributors.  Please refer to the 
+applicable agreement for further details.
+
+
+
++----------------------------------------------------------------------------------------+
+; TimeQuest Timing Analyzer Summary                                                      ;
++--------------------+-------------------------------------------------------------------+
+; Quartus II Version ; Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition ;
+; Revision Name      ; ULA_Serial                                                        ;
+; Device Family      ; Cyclone IV E                                                      ;
+; Device Name        ; EP4CE6F17C8                                                       ;
+; Timing Models      ; Final                                                             ;
+; Delay Model        ; Combined                                                          ;
+; Rise/Fall Delays   ; Enabled                                                           ;
++--------------------+-------------------------------------------------------------------+
+
+
+Parallel compilation was disabled, but you have multiple processors available. Enable parallel compilation to reduce compilation time.
++-------------------------------------+
+; Parallel Compilation                ;
++----------------------------+--------+
+; Processors                 ; Number ;
++----------------------------+--------+
+; Number detected on machine ; 12     ;
+; Maximum allowed            ; 1      ;
++----------------------------+--------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                          ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency  ; Rise  ; Fall  ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; CLK        ; Base ; 1.000  ; 1000.0 MHz ; 0.000 ; 0.500 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { CLK } ;
++------------+------+--------+------------+-------+-------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++----------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Fmax Summary                                                                       ;
++-----------+-----------------+------------+---------------------------------------------------------------+
+; Fmax      ; Restricted Fmax ; Clock Name ; Note                                                          ;
++-----------+-----------------+------------+---------------------------------------------------------------+
+; 273.0 MHz ; 250.0 MHz       ; CLK        ; limit due to minimum period restriction (max I/O toggle rate) ;
++-----------+-----------------+------------+---------------------------------------------------------------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
+----------------------------------
+; Timing Closure Recommendations ;
+----------------------------------
+HTML report is unavailable in plain text report export.
+
+
++-------------------------------------+
+; Slow 1200mV 85C Model Setup Summary ;
++-------+--------+--------------------+
+; Clock ; Slack  ; End Point TNS      ;
++-------+--------+--------------------+
+; CLK   ; -2.663 ; -44.278            ;
++-------+--------+--------------------+
+
+
++------------------------------------+
+; Slow 1200mV 85C Model Hold Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; CLK   ; 0.433 ; 0.000              ;
++-------+-------+--------------------+
+
+
+------------------------------------------
+; Slow 1200mV 85C Model Recovery Summary ;
+------------------------------------------
+No paths to report.
+
+
+-----------------------------------------
+; Slow 1200mV 85C Model Removal Summary ;
+-----------------------------------------
+No paths to report.
+
+
++---------------------------------------------------+
+; Slow 1200mV 85C Model Minimum Pulse Width Summary ;
++-------+--------+----------------------------------+
+; Clock ; Slack  ; End Point TNS                    ;
++-------+--------+----------------------------------+
+; CLK   ; -3.000 ; -46.123                          ;
++-------+--------+----------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Setup: 'CLK'                                                                             ;
++--------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node      ; To Node        ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; -2.663 ; KEY2_pulse     ; B_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.080     ; 3.584      ;
+; -2.663 ; KEY2_pulse     ; B_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.080     ; 3.584      ;
+; -2.663 ; KEY2_pulse     ; B_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.080     ; 3.584      ;
+; -2.606 ; state.INPUT_A  ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; -0.101     ; 3.506      ;
+; -2.605 ; state.INPUT_A  ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; -0.101     ; 3.505      ;
+; -2.597 ; state.COMPLETE ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; -0.101     ; 3.497      ;
+; -2.596 ; state.COMPLETE ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; -0.101     ; 3.496      ;
+; -2.500 ; state.IDLE     ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; -0.101     ; 3.400      ;
+; -2.499 ; state.IDLE     ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; -0.101     ; 3.399      ;
+; -2.492 ; state.INPUT_A  ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.574     ; 2.919      ;
+; -2.491 ; state.INPUT_A  ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.574     ; 2.918      ;
+; -2.489 ; state.INPUT_A  ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.574     ; 2.916      ;
+; -2.474 ; KEY1_prev      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 3.396      ;
+; -2.472 ; KEY1_prev      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 3.394      ;
+; -2.470 ; KEY1_prev      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 3.392      ;
+; -2.429 ; KEY1_sync      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 3.351      ;
+; -2.426 ; KEY1_sync      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 3.348      ;
+; -2.425 ; KEY1_sync      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 3.347      ;
+; -2.344 ; bit_counter[1] ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.081     ; 3.264      ;
+; -2.341 ; bit_counter[1] ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.081     ; 3.261      ;
+; -2.340 ; bit_counter[1] ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.081     ; 3.260      ;
+; -2.330 ; KEY2_pulse     ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.393      ; 3.724      ;
+; -2.329 ; KEY2_pulse     ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.393      ; 3.723      ;
+; -2.289 ; KEY2_prev      ; B_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.080     ; 3.210      ;
+; -2.289 ; KEY2_prev      ; B_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.080     ; 3.210      ;
+; -2.289 ; KEY2_prev      ; B_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.080     ; 3.210      ;
+; -2.263 ; KEY2_pulse     ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.080     ; 3.184      ;
+; -2.261 ; KEY2_pulse     ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.080     ; 3.182      ;
+; -2.259 ; KEY2_pulse     ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.080     ; 3.180      ;
+; -2.249 ; KEY2_sync      ; B_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.080     ; 3.170      ;
+; -2.249 ; KEY2_sync      ; B_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.080     ; 3.170      ;
+; -2.249 ; KEY2_sync      ; B_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.080     ; 3.170      ;
+; -2.222 ; state.INPUT_B  ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; -0.101     ; 3.122      ;
+; -2.221 ; state.INPUT_B  ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; -0.101     ; 3.121      ;
+; -2.185 ; KEY3_prev      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 3.107      ;
+; -2.182 ; bit_counter[2] ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.392      ; 3.575      ;
+; -2.182 ; KEY3_prev      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 3.104      ;
+; -2.181 ; bit_counter[2] ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.392      ; 3.574      ;
+; -2.181 ; KEY3_prev      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 3.103      ;
+; -2.176 ; bit_counter[0] ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.081     ; 3.096      ;
+; -2.173 ; bit_counter[0] ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.081     ; 3.093      ;
+; -2.172 ; bit_counter[0] ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.081     ; 3.092      ;
+; -2.151 ; state.IDLE     ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.574     ; 2.578      ;
+; -2.149 ; bit_counter[2] ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.081     ; 3.069      ;
+; -2.148 ; state.IDLE     ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.574     ; 2.575      ;
+; -2.147 ; state.IDLE     ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.574     ; 2.574      ;
+; -2.146 ; bit_counter[2] ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.081     ; 3.066      ;
+; -2.145 ; bit_counter[2] ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.081     ; 3.065      ;
+; -2.143 ; state.INPUT_B  ; B_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.574     ; 2.570      ;
+; -2.143 ; state.INPUT_B  ; B_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.574     ; 2.570      ;
+; -2.143 ; state.INPUT_B  ; B_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.574     ; 2.570      ;
+; -2.136 ; KEY1_pulse     ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 3.058      ;
+; -2.134 ; KEY1_pulse     ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 3.056      ;
+; -2.132 ; KEY1_pulse     ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 3.054      ;
+; -2.112 ; KEY3_sync      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 3.034      ;
+; -2.109 ; KEY3_sync      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 3.031      ;
+; -2.108 ; state.INPUT_B  ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.574     ; 2.535      ;
+; -2.108 ; KEY3_sync      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 3.030      ;
+; -2.107 ; state.INPUT_B  ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.574     ; 2.534      ;
+; -2.107 ; state.INPUT_B  ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.574     ; 2.534      ;
+; -2.100 ; state.INPUT_SS ; SS_reg[1]      ; CLK          ; CLK         ; 1.000        ; -0.575     ; 2.526      ;
+; -2.100 ; state.INPUT_SS ; SS_reg[0]      ; CLK          ; CLK         ; 1.000        ; -0.575     ; 2.526      ;
+; -2.096 ; state.INPUT_SS ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.574     ; 2.523      ;
+; -2.094 ; state.INPUT_SS ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.574     ; 2.521      ;
+; -2.092 ; state.INPUT_SS ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.574     ; 2.519      ;
+; -2.082 ; KEY1_pulse     ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.394      ; 3.477      ;
+; -2.081 ; KEY1_pulse     ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.394      ; 3.476      ;
+; -2.056 ; bit_counter[1] ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.392      ; 3.449      ;
+; -2.055 ; bit_counter[1] ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.392      ; 3.448      ;
+; -2.048 ; state.INPUT_A  ; state.INPUT_A  ; CLK          ; CLK         ; 1.000        ; -0.101     ; 2.948      ;
+; -2.048 ; state.INPUT_A  ; state.COMPLETE ; CLK          ; CLK         ; 1.000        ; -0.101     ; 2.948      ;
+; -2.048 ; state.INPUT_A  ; state.IDLE     ; CLK          ; CLK         ; 1.000        ; -0.101     ; 2.948      ;
+; -2.015 ; bit_counter[0] ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.392      ; 3.408      ;
+; -2.014 ; bit_counter[0] ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.392      ; 3.407      ;
+; -1.927 ; KEY3_pulse     ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.394      ; 3.322      ;
+; -1.926 ; KEY3_pulse     ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.394      ; 3.321      ;
+; -1.915 ; KEY1_sync      ; A_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.081     ; 2.835      ;
+; -1.915 ; KEY1_sync      ; A_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.081     ; 2.835      ;
+; -1.915 ; KEY1_sync      ; A_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.081     ; 2.835      ;
+; -1.901 ; KEY2_prev      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.080     ; 2.822      ;
+; -1.899 ; KEY2_prev      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.080     ; 2.820      ;
+; -1.897 ; KEY2_prev      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.080     ; 2.818      ;
+; -1.843 ; KEY1_prev      ; A_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.081     ; 2.763      ;
+; -1.843 ; KEY1_prev      ; A_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.081     ; 2.763      ;
+; -1.843 ; KEY1_prev      ; A_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.081     ; 2.763      ;
+; -1.831 ; state.INPUT_SS ; LED3~reg0      ; CLK          ; CLK         ; 1.000        ; -0.100     ; 2.732      ;
+; -1.813 ; KEY3_pulse     ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 2.735      ;
+; -1.810 ; KEY3_pulse     ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 2.732      ;
+; -1.809 ; KEY3_pulse     ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.079     ; 2.731      ;
+; -1.795 ; KEY2_sync      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.080     ; 2.716      ;
+; -1.793 ; KEY2_sync      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.080     ; 2.714      ;
+; -1.791 ; KEY2_sync      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.080     ; 2.712      ;
+; -1.789 ; state.INPUT_A  ; LED3~reg0      ; CLK          ; CLK         ; 1.000        ; -0.100     ; 2.690      ;
+; -1.773 ; state.IDLE     ; state.COMPLETE ; CLK          ; CLK         ; 1.000        ; -0.101     ; 2.673      ;
+; -1.773 ; state.IDLE     ; state.IDLE     ; CLK          ; CLK         ; 1.000        ; -0.101     ; 2.673      ;
+; -1.772 ; state.COMPLETE ; state.INPUT_A  ; CLK          ; CLK         ; 1.000        ; -0.101     ; 2.672      ;
+; -1.772 ; state.COMPLETE ; state.COMPLETE ; CLK          ; CLK         ; 1.000        ; -0.101     ; 2.672      ;
+; -1.772 ; state.COMPLETE ; state.IDLE     ; CLK          ; CLK         ; 1.000        ; -0.101     ; 2.672      ;
+; -1.772 ; state.IDLE     ; state.INPUT_A  ; CLK          ; CLK         ; 1.000        ; -0.101     ; 2.672      ;
+; -1.743 ; state.INPUT_A  ; A_reg[3]       ; CLK          ; CLK         ; 1.000        ; -0.575     ; 2.169      ;
++--------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Hold: 'CLK'                                                                             ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node      ; To Node        ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; 0.433 ; state.INPUT_A  ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.101      ; 0.746      ;
+; 0.433 ; state.INPUT_SS ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.101      ; 0.746      ;
+; 0.433 ; state.COMPLETE ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.101      ; 0.746      ;
+; 0.433 ; state.IDLE     ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.101      ; 0.746      ;
+; 0.433 ; state.INPUT_B  ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.101      ; 0.746      ;
+; 0.433 ; LED3~reg0      ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.101      ; 0.746      ;
+; 0.453 ; bit_counter[0] ; bit_counter[0] ; CLK          ; CLK         ; 0.000        ; 0.081      ; 0.746      ;
+; 0.453 ; bit_counter[2] ; bit_counter[2] ; CLK          ; CLK         ; 0.000        ; 0.081      ; 0.746      ;
+; 0.453 ; bit_counter[1] ; bit_counter[1] ; CLK          ; CLK         ; 0.000        ; 0.081      ; 0.746      ;
+; 0.453 ; LED2~reg0      ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; 0.081      ; 0.746      ;
+; 0.516 ; KEY3_sync      ; KEY3_prev      ; CLK          ; CLK         ; 0.000        ; 0.081      ; 0.809      ;
+; 0.518 ; KEY3_sync      ; KEY3_pulse     ; CLK          ; CLK         ; 0.000        ; 0.081      ; 0.811      ;
+; 0.519 ; KEY1_prev      ; KEY1_pulse     ; CLK          ; CLK         ; 0.000        ; 0.081      ; 0.812      ;
+; 0.522 ; KEY2_prev      ; KEY2_pulse     ; CLK          ; CLK         ; 0.000        ; 0.080      ; 0.814      ;
+; 0.525 ; B_reg[1]       ; B_reg[0]       ; CLK          ; CLK         ; 0.000        ; 0.080      ; 0.817      ;
+; 0.636 ; KEY3_prev      ; KEY3_pulse     ; CLK          ; CLK         ; 0.000        ; 0.081      ; 0.929      ;
+; 0.667 ; SS_reg[1]      ; SS_reg[0]      ; CLK          ; CLK         ; 0.000        ; 0.081      ; 0.960      ;
+; 0.668 ; A_reg[2]       ; A_reg[1]       ; CLK          ; CLK         ; 0.000        ; 0.081      ; 0.961      ;
+; 0.682 ; KEY2_sync      ; KEY2_pulse     ; CLK          ; CLK         ; 0.000        ; 0.080      ; 0.974      ;
+; 0.687 ; KEY1_sync      ; KEY1_pulse     ; CLK          ; CLK         ; 0.000        ; 0.081      ; 0.980      ;
+; 0.731 ; KEY2_sync      ; KEY2_prev      ; CLK          ; CLK         ; 0.000        ; 0.080      ; 1.023      ;
+; 0.738 ; KEY1_sync      ; KEY1_prev      ; CLK          ; CLK         ; 0.000        ; 0.081      ; 1.031      ;
+; 0.752 ; KEY3_pulse     ; SS_reg[1]      ; CLK          ; CLK         ; 0.000        ; 0.082      ; 1.046      ;
+; 0.768 ; A_reg[1]       ; A_reg[0]       ; CLK          ; CLK         ; 0.000        ; 0.081      ; 1.061      ;
+; 0.776 ; state.INPUT_A  ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.101      ; 1.089      ;
+; 0.869 ; bit_counter[0] ; bit_counter[1] ; CLK          ; CLK         ; 0.000        ; 0.081      ; 1.162      ;
+; 0.887 ; KEY1_pulse     ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.576      ; 1.675      ;
+; 0.898 ; bit_counter[0] ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.575      ; 1.685      ;
+; 0.916 ; A_reg[3]       ; A_reg[2]       ; CLK          ; CLK         ; 0.000        ; 0.080      ; 1.208      ;
+; 0.968 ; KEY3_pulse     ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.576      ; 1.756      ;
+; 0.995 ; bit_counter[1] ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.575      ; 1.782      ;
+; 1.017 ; KEY3_pulse     ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.577      ; 1.806      ;
+; 1.042 ; KEY2_pulse     ; B_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.079      ; 1.333      ;
+; 1.048 ; bit_counter[2] ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.575      ; 1.835      ;
+; 1.079 ; bit_counter[0] ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.574      ; 1.865      ;
+; 1.108 ; KEY1_pulse     ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.576      ; 1.896      ;
+; 1.152 ; KEY1_pulse     ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.577      ; 1.941      ;
+; 1.179 ; A_reg[3]       ; A_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.080      ; 1.471      ;
+; 1.184 ; bit_counter[0] ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.574      ; 1.970      ;
+; 1.185 ; bit_counter[0] ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.574      ; 1.971      ;
+; 1.201 ; bit_counter[1] ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.574      ; 1.987      ;
+; 1.228 ; state.IDLE     ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; -0.392     ; 1.048      ;
+; 1.229 ; bit_counter[2] ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.574      ; 2.015      ;
+; 1.242 ; bit_counter[1] ; bit_counter[2] ; CLK          ; CLK         ; 0.000        ; 0.081      ; 1.535      ;
+; 1.282 ; KEY1_pulse     ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; 0.083      ; 1.577      ;
+; 1.321 ; KEY2_pulse     ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.574      ; 2.107      ;
+; 1.334 ; B_reg[3]       ; B_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.080      ; 1.626      ;
+; 1.334 ; bit_counter[2] ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.574      ; 2.120      ;
+; 1.335 ; bit_counter[2] ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.574      ; 2.121      ;
+; 1.350 ; B_reg[3]       ; B_reg[2]       ; CLK          ; CLK         ; 0.000        ; 0.081      ; 1.643      ;
+; 1.353 ; state.INPUT_SS ; SS_reg[1]      ; CLK          ; CLK         ; 0.000        ; -0.393     ; 1.172      ;
+; 1.353 ; state.INPUT_SS ; SS_reg[0]      ; CLK          ; CLK         ; 0.000        ; -0.393     ; 1.172      ;
+; 1.358 ; bit_counter[1] ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.574      ; 2.144      ;
+; 1.359 ; bit_counter[1] ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.574      ; 2.145      ;
+; 1.370 ; KEY1_pulse     ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.576      ; 2.158      ;
+; 1.373 ; KEY1_pulse     ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.576      ; 2.161      ;
+; 1.374 ; KEY1_pulse     ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.576      ; 2.162      ;
+; 1.386 ; KEY1_prev      ; A_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.081      ; 1.679      ;
+; 1.407 ; bit_counter[0] ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; 0.081      ; 1.700      ;
+; 1.411 ; KEY1_pulse     ; A_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.081      ; 1.704      ;
+; 1.420 ; state.INPUT_SS ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.102      ; 1.734      ;
+; 1.429 ; KEY2_pulse     ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.575      ; 2.216      ;
+; 1.431 ; bit_counter[1] ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.574      ; 2.217      ;
+; 1.432 ; bit_counter[1] ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.574      ; 2.218      ;
+; 1.442 ; state.IDLE     ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.101      ; 1.755      ;
+; 1.442 ; state.IDLE     ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.101      ; 1.755      ;
+; 1.445 ; KEY2_prev      ; B_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.079      ; 1.736      ;
+; 1.459 ; state.COMPLETE ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.101      ; 1.772      ;
+; 1.474 ; state.INPUT_B  ; B_reg[3]       ; CLK          ; CLK         ; 0.000        ; -0.394     ; 1.292      ;
+; 1.489 ; bit_counter[0] ; bit_counter[2] ; CLK          ; CLK         ; 0.000        ; 0.081      ; 1.782      ;
+; 1.506 ; bit_counter[1] ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; 0.081      ; 1.799      ;
+; 1.507 ; B_reg[2]       ; B_reg[1]       ; CLK          ; CLK         ; 0.000        ; 0.080      ; 1.799      ;
+; 1.532 ; KEY1_sync      ; A_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.081      ; 1.825      ;
+; 1.539 ; state.INPUT_B  ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.101      ; 1.852      ;
+; 1.557 ; bit_counter[2] ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; 0.081      ; 1.850      ;
+; 1.561 ; KEY3_pulse     ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.576      ; 2.349      ;
+; 1.562 ; KEY3_pulse     ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.576      ; 2.350      ;
+; 1.575 ; KEY2_sync      ; B_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.079      ; 1.866      ;
+; 1.619 ; state.INPUT_SS ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.101      ; 1.932      ;
+; 1.664 ; bit_counter[0] ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.574      ; 2.450      ;
+; 1.664 ; bit_counter[0] ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.574      ; 2.450      ;
+; 1.676 ; state.COMPLETE ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.102      ; 1.990      ;
+; 1.710 ; bit_counter[2] ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.574      ; 2.496      ;
+; 1.710 ; bit_counter[2] ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.574      ; 2.496      ;
+; 1.724 ; state.INPUT_SS ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.101      ; 2.037      ;
+; 1.725 ; state.INPUT_SS ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.101      ; 2.038      ;
+; 1.744 ; state.IDLE     ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.101      ; 2.057      ;
+; 1.832 ; state.INPUT_A  ; A_reg[3]       ; CLK          ; CLK         ; 0.000        ; -0.394     ; 1.650      ;
+; 1.931 ; state.INPUT_SS ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; -0.392     ; 1.751      ;
+; 1.947 ; state.INPUT_SS ; bit_counter[2] ; CLK          ; CLK         ; 0.000        ; -0.392     ; 1.767      ;
+; 1.950 ; state.INPUT_SS ; bit_counter[1] ; CLK          ; CLK         ; 0.000        ; -0.392     ; 1.770      ;
+; 1.950 ; KEY2_pulse     ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.574      ; 2.736      ;
+; 1.951 ; KEY2_pulse     ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.574      ; 2.737      ;
+; 1.961 ; state.INPUT_SS ; bit_counter[0] ; CLK          ; CLK         ; 0.000        ; -0.392     ; 1.781      ;
+; 2.011 ; KEY3_pulse     ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.576      ; 2.799      ;
+; 2.011 ; KEY3_pulse     ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.576      ; 2.799      ;
+; 2.018 ; state.INPUT_B  ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.102      ; 2.332      ;
+; 2.023 ; state.INPUT_B  ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.101      ; 2.336      ;
+; 2.024 ; state.INPUT_B  ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.101      ; 2.337      ;
+; 2.024 ; state.INPUT_B  ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.101      ; 2.337      ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Minimum Pulse Width: 'CLK'                                                ;
++--------+--------------+----------------+------------------+-------+------------+----------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target         ;
++--------+--------------+----------------+------------------+-------+------------+----------------+
+; -3.000 ; 1.000        ; 4.000          ; Port Rate        ; CLK   ; Rise       ; CLK            ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; A_reg[0]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; A_reg[1]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; A_reg[2]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; A_reg[3]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; B_reg[0]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; B_reg[1]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; B_reg[2]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; B_reg[3]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY1_prev      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY1_pulse     ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY1_sync      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY2_prev      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY2_pulse     ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY2_sync      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY3_prev      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY3_pulse     ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY3_sync      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; LED2~reg0      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; LED3~reg0      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; SS_reg[0]      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; SS_reg[1]      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; bit_counter[0] ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; bit_counter[1] ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; bit_counter[2] ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; state.COMPLETE ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; state.IDLE     ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; state.INPUT_A  ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; state.INPUT_B  ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; state.INPUT_SS ;
+; 0.267  ; 0.487        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; LED3~reg0      ;
+; 0.267  ; 0.487        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; state.COMPLETE ;
+; 0.267  ; 0.487        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; state.IDLE     ;
+; 0.267  ; 0.487        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; state.INPUT_A  ;
+; 0.267  ; 0.487        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; state.INPUT_B  ;
+; 0.267  ; 0.487        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; state.INPUT_SS ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; A_reg[0]       ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; A_reg[1]       ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; A_reg[2]       ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; A_reg[3]       ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; B_reg[0]       ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; B_reg[1]       ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; B_reg[2]       ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; B_reg[3]       ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; KEY1_prev      ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; KEY1_pulse     ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; KEY1_sync      ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; KEY2_prev      ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; KEY2_pulse     ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; KEY2_sync      ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; KEY3_prev      ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; KEY3_pulse     ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; KEY3_sync      ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; LED2~reg0      ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; SS_reg[0]      ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; SS_reg[1]      ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; bit_counter[0] ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; bit_counter[1] ;
+; 0.287  ; 0.507        ; 0.220          ; High Pulse Width ; CLK   ; Rise       ; bit_counter[2] ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[0]       ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[1]       ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[2]       ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[3]       ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[0]       ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[1]       ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[2]       ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[3]       ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_prev      ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_pulse     ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_sync      ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; KEY2_prev      ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; KEY2_pulse     ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; KEY2_sync      ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; KEY3_prev      ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; KEY3_pulse     ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; KEY3_sync      ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; LED2~reg0      ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; SS_reg[0]      ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; SS_reg[1]      ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; bit_counter[0] ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; bit_counter[1] ;
+; 0.304  ; 0.492        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; bit_counter[2] ;
+; 0.323  ; 0.511        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; LED3~reg0      ;
+; 0.323  ; 0.511        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; state.COMPLETE ;
+; 0.323  ; 0.511        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; state.IDLE     ;
+; 0.323  ; 0.511        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; state.INPUT_A  ;
+; 0.323  ; 0.511        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; state.INPUT_B  ;
+; 0.323  ; 0.511        ; 0.188          ; Low Pulse Width  ; CLK   ; Rise       ; state.INPUT_SS ;
+; 0.444  ; 0.444        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[0]|clk   ;
+; 0.444  ; 0.444        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[1]|clk   ;
+; 0.444  ; 0.444        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[2]|clk   ;
+; 0.444  ; 0.444        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[3]|clk   ;
+; 0.444  ; 0.444        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[0]|clk   ;
+; 0.444  ; 0.444        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[1]|clk   ;
+; 0.444  ; 0.444        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[2]|clk   ;
+; 0.444  ; 0.444        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[3]|clk   ;
+; 0.444  ; 0.444        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_prev|clk  ;
+; 0.444  ; 0.444        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_pulse|clk ;
+; 0.444  ; 0.444        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_sync|clk  ;
+; 0.444  ; 0.444        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY2_prev|clk  ;
++--------+--------------+----------------+------------------+-------+------------+----------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; KEY0      ; CLK        ; 1.931 ; 2.222 ; Rise       ; CLK             ;
+; KEY1      ; CLK        ; 3.140 ; 3.445 ; Rise       ; CLK             ;
+; KEY2      ; CLK        ; 1.587 ; 1.939 ; Rise       ; CLK             ;
+; KEY3      ; CLK        ; 2.539 ; 2.913 ; Rise       ; CLK             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; KEY0      ; CLK        ; 0.317  ; 0.187  ; Rise       ; CLK             ;
+; KEY1      ; CLK        ; -2.616 ; -2.922 ; Rise       ; CLK             ;
+; KEY2      ; CLK        ; -1.168 ; -1.508 ; Rise       ; CLK             ;
+; KEY3      ; CLK        ; -2.041 ; -2.414 ; Rise       ; CLK             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; HEX0[*]   ; CLK        ; 10.921 ; 10.684 ; Rise       ; CLK             ;
+;  HEX0[0]  ; CLK        ; 9.736  ; 9.547  ; Rise       ; CLK             ;
+;  HEX0[1]  ; CLK        ; 9.923  ; 9.732  ; Rise       ; CLK             ;
+;  HEX0[2]  ; CLK        ; 10.921 ; 10.684 ; Rise       ; CLK             ;
+;  HEX0[3]  ; CLK        ; 10.371 ; 10.107 ; Rise       ; CLK             ;
+; LED0      ; CLK        ; 11.377 ; 11.384 ; Rise       ; CLK             ;
+; LED1      ; CLK        ; 11.572 ; 11.406 ; Rise       ; CLK             ;
+; LED2      ; CLK        ; 6.791  ; 6.707  ; Rise       ; CLK             ;
+; LED3      ; CLK        ; 7.300  ; 7.221  ; Rise       ; CLK             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; HEX0[*]   ; CLK        ; 6.910 ; 6.756 ; Rise       ; CLK             ;
+;  HEX0[0]  ; CLK        ; 7.431 ; 7.323 ; Rise       ; CLK             ;
+;  HEX0[1]  ; CLK        ; 7.793 ; 7.630 ; Rise       ; CLK             ;
+;  HEX0[2]  ; CLK        ; 6.910 ; 6.756 ; Rise       ; CLK             ;
+;  HEX0[3]  ; CLK        ; 8.030 ; 7.862 ; Rise       ; CLK             ;
+; LED0      ; CLK        ; 8.926 ; 8.893 ; Rise       ; CLK             ;
+; LED1      ; CLK        ; 8.052 ; 7.937 ; Rise       ; CLK             ;
+; LED2      ; CLK        ; 6.559 ; 6.477 ; Rise       ; CLK             ;
+; LED3      ; CLK        ; 7.047 ; 6.969 ; Rise       ; CLK             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
+----------------------------------------------
+; Slow 1200mV 85C Model Metastability Report ;
+----------------------------------------------
+No synchronizer chains to report.
+
+
++-----------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Fmax Summary                                                                         ;
++------------+-----------------+------------+---------------------------------------------------------------+
+; Fmax       ; Restricted Fmax ; Clock Name ; Note                                                          ;
++------------+-----------------+------------+---------------------------------------------------------------+
+; 293.17 MHz ; 250.0 MHz       ; CLK        ; limit due to minimum period restriction (max I/O toggle rate) ;
++------------+-----------------+------------+---------------------------------------------------------------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++------------------------------------+
+; Slow 1200mV 0C Model Setup Summary ;
++-------+--------+-------------------+
+; Clock ; Slack  ; End Point TNS     ;
++-------+--------+-------------------+
+; CLK   ; -2.411 ; -39.189           ;
++-------+--------+-------------------+
+
+
++-----------------------------------+
+; Slow 1200mV 0C Model Hold Summary ;
++-------+-------+-------------------+
+; Clock ; Slack ; End Point TNS     ;
++-------+-------+-------------------+
+; CLK   ; 0.383 ; 0.000             ;
++-------+-------+-------------------+
+
+
+-----------------------------------------
+; Slow 1200mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Slow 1200mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Slow 1200mV 0C Model Minimum Pulse Width Summary ;
++-------+--------+---------------------------------+
+; Clock ; Slack  ; End Point TNS                   ;
++-------+--------+---------------------------------+
+; CLK   ; -3.000 ; -46.123                         ;
++-------+--------+---------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Setup: 'CLK'                                                                              ;
++--------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node      ; To Node        ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; -2.411 ; KEY2_pulse     ; B_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.073     ; 3.340      ;
+; -2.411 ; KEY2_pulse     ; B_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.073     ; 3.340      ;
+; -2.411 ; KEY2_pulse     ; B_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.073     ; 3.340      ;
+; -2.340 ; state.INPUT_A  ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; -0.091     ; 3.251      ;
+; -2.339 ; state.INPUT_A  ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; -0.091     ; 3.250      ;
+; -2.316 ; state.IDLE     ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; -0.091     ; 3.227      ;
+; -2.315 ; state.IDLE     ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; -0.091     ; 3.226      ;
+; -2.287 ; state.COMPLETE ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; -0.091     ; 3.198      ;
+; -2.286 ; state.COMPLETE ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; -0.091     ; 3.197      ;
+; -2.247 ; KEY1_prev      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 3.178      ;
+; -2.244 ; KEY1_prev      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 3.175      ;
+; -2.243 ; KEY1_prev      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 3.174      ;
+; -2.204 ; state.INPUT_A  ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.667      ;
+; -2.204 ; state.INPUT_A  ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.667      ;
+; -2.202 ; state.INPUT_A  ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.665      ;
+; -2.201 ; KEY1_sync      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 3.132      ;
+; -2.198 ; KEY1_sync      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 3.129      ;
+; -2.197 ; KEY1_sync      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 3.128      ;
+; -2.101 ; KEY2_pulse     ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.375      ; 3.478      ;
+; -2.100 ; KEY2_pulse     ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.375      ; 3.477      ;
+; -2.063 ; KEY2_prev      ; B_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.992      ;
+; -2.063 ; KEY2_prev      ; B_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.992      ;
+; -2.063 ; KEY2_prev      ; B_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.992      ;
+; -2.050 ; KEY2_pulse     ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.979      ;
+; -2.047 ; KEY2_pulse     ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.976      ;
+; -2.046 ; KEY2_pulse     ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.975      ;
+; -2.042 ; bit_counter[1] ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.971      ;
+; -2.040 ; bit_counter[1] ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.969      ;
+; -2.038 ; bit_counter[1] ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.967      ;
+; -2.008 ; KEY2_sync      ; B_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.937      ;
+; -2.008 ; KEY2_sync      ; B_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.937      ;
+; -2.008 ; KEY2_sync      ; B_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.937      ;
+; -2.001 ; state.INPUT_B  ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; -0.091     ; 2.912      ;
+; -2.000 ; state.INPUT_B  ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; -0.091     ; 2.911      ;
+; -1.994 ; state.INPUT_B  ; B_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.457      ;
+; -1.994 ; state.INPUT_B  ; B_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.457      ;
+; -1.994 ; state.INPUT_B  ; B_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.457      ;
+; -1.972 ; KEY3_prev      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 2.903      ;
+; -1.970 ; KEY3_prev      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 2.901      ;
+; -1.968 ; KEY3_prev      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 2.899      ;
+; -1.958 ; bit_counter[2] ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.375      ; 3.335      ;
+; -1.957 ; bit_counter[2] ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.375      ; 3.334      ;
+; -1.948 ; KEY1_pulse     ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 2.879      ;
+; -1.945 ; KEY1_pulse     ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 2.876      ;
+; -1.944 ; KEY1_pulse     ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 2.875      ;
+; -1.940 ; state.INPUT_SS ; SS_reg[1]      ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.403      ;
+; -1.940 ; state.INPUT_SS ; SS_reg[0]      ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.403      ;
+; -1.919 ; state.INPUT_SS ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.382      ;
+; -1.916 ; state.INPUT_SS ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.379      ;
+; -1.915 ; state.INPUT_SS ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.378      ;
+; -1.912 ; state.IDLE     ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.375      ;
+; -1.911 ; bit_counter[2] ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.840      ;
+; -1.909 ; state.IDLE     ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.372      ;
+; -1.909 ; bit_counter[2] ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.838      ;
+; -1.908 ; state.IDLE     ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.371      ;
+; -1.907 ; bit_counter[2] ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.836      ;
+; -1.900 ; bit_counter[0] ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.829      ;
+; -1.898 ; bit_counter[0] ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.827      ;
+; -1.896 ; bit_counter[0] ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.825      ;
+; -1.890 ; state.INPUT_B  ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.353      ;
+; -1.888 ; state.INPUT_B  ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.351      ;
+; -1.887 ; KEY1_pulse     ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.377      ; 3.266      ;
+; -1.886 ; bit_counter[1] ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.375      ; 3.263      ;
+; -1.886 ; KEY1_pulse     ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.377      ; 3.265      ;
+; -1.886 ; KEY3_sync      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 2.817      ;
+; -1.886 ; state.INPUT_B  ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.539     ; 2.349      ;
+; -1.885 ; bit_counter[1] ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.375      ; 3.262      ;
+; -1.884 ; KEY3_sync      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 2.815      ;
+; -1.882 ; KEY3_sync      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 2.813      ;
+; -1.821 ; bit_counter[0] ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.375      ; 3.198      ;
+; -1.820 ; bit_counter[0] ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.375      ; 3.197      ;
+; -1.767 ; state.INPUT_A  ; state.COMPLETE ; CLK          ; CLK         ; 1.000        ; -0.091     ; 2.678      ;
+; -1.766 ; state.INPUT_A  ; state.INPUT_A  ; CLK          ; CLK         ; 1.000        ; -0.091     ; 2.677      ;
+; -1.766 ; state.INPUT_A  ; state.IDLE     ; CLK          ; CLK         ; 1.000        ; -0.091     ; 2.677      ;
+; -1.757 ; KEY3_pulse     ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.377      ; 3.136      ;
+; -1.756 ; KEY3_pulse     ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.377      ; 3.135      ;
+; -1.731 ; KEY2_prev      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.660      ;
+; -1.728 ; KEY2_prev      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.657      ;
+; -1.727 ; KEY2_prev      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.656      ;
+; -1.696 ; state.INPUT_SS ; LED3~reg0      ; CLK          ; CLK         ; 1.000        ; -0.090     ; 2.608      ;
+; -1.670 ; KEY1_sync      ; A_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.599      ;
+; -1.670 ; KEY1_sync      ; A_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.599      ;
+; -1.670 ; KEY1_sync      ; A_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.599      ;
+; -1.650 ; state.INPUT_A  ; LED3~reg0      ; CLK          ; CLK         ; 1.000        ; -0.090     ; 2.562      ;
+; -1.633 ; KEY2_sync      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.562      ;
+; -1.630 ; KEY2_sync      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.559      ;
+; -1.629 ; KEY2_sync      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.558      ;
+; -1.623 ; KEY3_pulse     ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 2.554      ;
+; -1.621 ; KEY3_pulse     ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 2.552      ;
+; -1.621 ; KEY1_prev      ; A_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.550      ;
+; -1.621 ; KEY1_prev      ; A_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.550      ;
+; -1.621 ; KEY1_prev      ; A_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.073     ; 2.550      ;
+; -1.619 ; KEY3_pulse     ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.071     ; 2.550      ;
+; -1.581 ; KEY3_prev      ; SS_reg[1]      ; CLK          ; CLK         ; 1.000        ; -0.071     ; 2.512      ;
+; -1.581 ; KEY3_prev      ; SS_reg[0]      ; CLK          ; CLK         ; 1.000        ; -0.071     ; 2.512      ;
+; -1.579 ; state.IDLE     ; state.COMPLETE ; CLK          ; CLK         ; 1.000        ; -0.091     ; 2.490      ;
+; -1.579 ; state.IDLE     ; state.IDLE     ; CLK          ; CLK         ; 1.000        ; -0.091     ; 2.490      ;
+; -1.578 ; state.IDLE     ; state.INPUT_A  ; CLK          ; CLK         ; 1.000        ; -0.091     ; 2.489      ;
+; -1.566 ; state.INPUT_A  ; A_reg[3]       ; CLK          ; CLK         ; 1.000        ; -0.540     ; 2.028      ;
+; -1.536 ; state.COMPLETE ; state.COMPLETE ; CLK          ; CLK         ; 1.000        ; -0.091     ; 2.447      ;
++--------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Hold: 'CLK'                                                                              ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node      ; To Node        ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; 0.383 ; state.INPUT_A  ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.091      ; 0.669      ;
+; 0.383 ; state.INPUT_SS ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.091      ; 0.669      ;
+; 0.383 ; state.COMPLETE ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.091      ; 0.669      ;
+; 0.383 ; state.IDLE     ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.091      ; 0.669      ;
+; 0.383 ; state.INPUT_B  ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.091      ; 0.669      ;
+; 0.383 ; LED3~reg0      ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.091      ; 0.669      ;
+; 0.401 ; bit_counter[0] ; bit_counter[0] ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.669      ;
+; 0.401 ; bit_counter[2] ; bit_counter[2] ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.669      ;
+; 0.401 ; bit_counter[1] ; bit_counter[1] ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.669      ;
+; 0.401 ; LED2~reg0      ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.669      ;
+; 0.479 ; KEY2_prev      ; KEY2_pulse     ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.747      ;
+; 0.479 ; KEY1_prev      ; KEY1_pulse     ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.747      ;
+; 0.482 ; KEY3_sync      ; KEY3_prev      ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.750      ;
+; 0.484 ; KEY3_sync      ; KEY3_pulse     ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.752      ;
+; 0.495 ; B_reg[1]       ; B_reg[0]       ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.763      ;
+; 0.590 ; KEY3_prev      ; KEY3_pulse     ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.858      ;
+; 0.620 ; A_reg[2]       ; A_reg[1]       ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.888      ;
+; 0.620 ; SS_reg[1]      ; SS_reg[0]      ; CLK          ; CLK         ; 0.000        ; 0.072      ; 0.887      ;
+; 0.632 ; KEY2_sync      ; KEY2_pulse     ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.900      ;
+; 0.639 ; KEY1_sync      ; KEY1_pulse     ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.907      ;
+; 0.663 ; KEY3_pulse     ; SS_reg[1]      ; CLK          ; CLK         ; 0.000        ; 0.074      ; 0.932      ;
+; 0.672 ; KEY2_sync      ; KEY2_prev      ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.940      ;
+; 0.681 ; KEY1_sync      ; KEY1_prev      ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.949      ;
+; 0.713 ; A_reg[1]       ; A_reg[0]       ; CLK          ; CLK         ; 0.000        ; 0.073      ; 0.981      ;
+; 0.720 ; state.INPUT_A  ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.091      ; 1.006      ;
+; 0.790 ; KEY1_pulse     ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.541      ; 1.526      ;
+; 0.805 ; bit_counter[0] ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.540      ; 1.540      ;
+; 0.806 ; bit_counter[0] ; bit_counter[1] ; CLK          ; CLK         ; 0.000        ; 0.073      ; 1.074      ;
+; 0.837 ; A_reg[3]       ; A_reg[2]       ; CLK          ; CLK         ; 0.000        ; 0.072      ; 1.104      ;
+; 0.855 ; KEY3_pulse     ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.541      ; 1.591      ;
+; 0.917 ; KEY3_pulse     ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.542      ; 1.654      ;
+; 0.927 ; bit_counter[1] ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.540      ; 1.662      ;
+; 0.933 ; KEY2_pulse     ; B_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.072      ; 1.200      ;
+; 0.939 ; bit_counter[2] ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.540      ; 1.674      ;
+; 0.964 ; bit_counter[0] ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.539      ; 1.698      ;
+; 1.011 ; KEY1_pulse     ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.541      ; 1.747      ;
+; 1.038 ; KEY1_pulse     ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.542      ; 1.775      ;
+; 1.060 ; bit_counter[0] ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.539      ; 1.794      ;
+; 1.061 ; bit_counter[0] ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.539      ; 1.795      ;
+; 1.098 ; bit_counter[2] ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.539      ; 1.832      ;
+; 1.101 ; A_reg[3]       ; A_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.073      ; 1.369      ;
+; 1.116 ; bit_counter[1] ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.539      ; 1.850      ;
+; 1.120 ; state.IDLE     ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; -0.375     ; 0.940      ;
+; 1.142 ; KEY1_pulse     ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; 0.075      ; 1.412      ;
+; 1.161 ; bit_counter[1] ; bit_counter[2] ; CLK          ; CLK         ; 0.000        ; 0.073      ; 1.429      ;
+; 1.194 ; bit_counter[2] ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.539      ; 1.928      ;
+; 1.195 ; bit_counter[2] ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.539      ; 1.929      ;
+; 1.205 ; KEY1_pulse     ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.541      ; 1.941      ;
+; 1.212 ; bit_counter[1] ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.539      ; 1.946      ;
+; 1.213 ; bit_counter[1] ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.539      ; 1.947      ;
+; 1.219 ; KEY1_pulse     ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.541      ; 1.955      ;
+; 1.220 ; KEY1_pulse     ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.541      ; 1.956      ;
+; 1.226 ; KEY2_pulse     ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.539      ; 1.960      ;
+; 1.231 ; B_reg[3]       ; B_reg[2]       ; CLK          ; CLK         ; 0.000        ; 0.074      ; 1.500      ;
+; 1.246 ; B_reg[3]       ; B_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.073      ; 1.514      ;
+; 1.258 ; KEY1_pulse     ; A_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.074      ; 1.527      ;
+; 1.280 ; KEY1_prev      ; A_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.074      ; 1.549      ;
+; 1.283 ; state.INPUT_SS ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.092      ; 1.570      ;
+; 1.285 ; state.INPUT_SS ; SS_reg[1]      ; CLK          ; CLK         ; 0.000        ; -0.376     ; 1.104      ;
+; 1.285 ; state.INPUT_SS ; SS_reg[0]      ; CLK          ; CLK         ; 0.000        ; -0.376     ; 1.104      ;
+; 1.287 ; bit_counter[0] ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; 0.073      ; 1.555      ;
+; 1.300 ; bit_counter[1] ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.539      ; 2.034      ;
+; 1.300 ; bit_counter[1] ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.539      ; 2.034      ;
+; 1.306 ; KEY2_pulse     ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.540      ; 2.041      ;
+; 1.313 ; state.IDLE     ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.091      ; 1.599      ;
+; 1.314 ; state.IDLE     ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.091      ; 1.600      ;
+; 1.323 ; KEY2_prev      ; B_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.072      ; 1.590      ;
+; 1.330 ; state.INPUT_B  ; B_reg[3]       ; CLK          ; CLK         ; 0.000        ; -0.376     ; 1.149      ;
+; 1.355 ; state.COMPLETE ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.091      ; 1.641      ;
+; 1.356 ; B_reg[2]       ; B_reg[1]       ; CLK          ; CLK         ; 0.000        ; 0.073      ; 1.624      ;
+; 1.364 ; KEY3_pulse     ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.541      ; 2.100      ;
+; 1.365 ; KEY3_pulse     ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.541      ; 2.101      ;
+; 1.372 ; state.INPUT_B  ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.091      ; 1.658      ;
+; 1.374 ; KEY1_sync      ; A_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.074      ; 1.643      ;
+; 1.388 ; bit_counter[0] ; bit_counter[2] ; CLK          ; CLK         ; 0.000        ; 0.073      ; 1.656      ;
+; 1.415 ; bit_counter[1] ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; 0.073      ; 1.683      ;
+; 1.421 ; bit_counter[2] ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; 0.073      ; 1.689      ;
+; 1.442 ; state.INPUT_SS ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.091      ; 1.728      ;
+; 1.442 ; KEY2_sync      ; B_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.072      ; 1.709      ;
+; 1.481 ; bit_counter[0] ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.539      ; 2.215      ;
+; 1.482 ; bit_counter[0] ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.539      ; 2.216      ;
+; 1.494 ; state.COMPLETE ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.092      ; 1.781      ;
+; 1.497 ; bit_counter[2] ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.539      ; 2.231      ;
+; 1.498 ; bit_counter[2] ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.539      ; 2.232      ;
+; 1.538 ; state.INPUT_SS ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.091      ; 1.824      ;
+; 1.539 ; state.INPUT_SS ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.091      ; 1.825      ;
+; 1.604 ; state.IDLE     ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.091      ; 1.890      ;
+; 1.663 ; state.INPUT_A  ; A_reg[3]       ; CLK          ; CLK         ; 0.000        ; -0.376     ; 1.482      ;
+; 1.735 ; KEY2_pulse     ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.539      ; 2.469      ;
+; 1.736 ; KEY2_pulse     ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.539      ; 2.470      ;
+; 1.765 ; state.INPUT_SS ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; -0.375     ; 1.585      ;
+; 1.768 ; state.INPUT_SS ; bit_counter[1] ; CLK          ; CLK         ; 0.000        ; -0.375     ; 1.588      ;
+; 1.777 ; KEY3_pulse     ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.541      ; 2.513      ;
+; 1.778 ; KEY3_pulse     ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.541      ; 2.514      ;
+; 1.788 ; state.INPUT_SS ; bit_counter[2] ; CLK          ; CLK         ; 0.000        ; -0.375     ; 1.608      ;
+; 1.799 ; state.INPUT_B  ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.092      ; 2.086      ;
+; 1.800 ; state.INPUT_SS ; bit_counter[0] ; CLK          ; CLK         ; 0.000        ; -0.375     ; 1.620      ;
+; 1.861 ; state.INPUT_A  ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.092      ; 2.148      ;
+; 1.878 ; state.INPUT_B  ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.091      ; 2.164      ;
+; 1.879 ; state.INPUT_B  ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.091      ; 2.165      ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Minimum Pulse Width: 'CLK'                                                 ;
++--------+--------------+----------------+------------------+-------+------------+----------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target         ;
++--------+--------------+----------------+------------------+-------+------------+----------------+
+; -3.000 ; 1.000        ; 4.000          ; Port Rate        ; CLK   ; Rise       ; CLK            ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; A_reg[0]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; A_reg[1]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; A_reg[2]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; A_reg[3]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; B_reg[0]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; B_reg[1]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; B_reg[2]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; B_reg[3]       ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY1_prev      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY1_pulse     ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY1_sync      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY2_prev      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY2_pulse     ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY2_sync      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY3_prev      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY3_pulse     ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; KEY3_sync      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; LED2~reg0      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; LED3~reg0      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; SS_reg[0]      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; SS_reg[1]      ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; bit_counter[0] ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; bit_counter[1] ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; bit_counter[2] ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; state.COMPLETE ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; state.IDLE     ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; state.INPUT_A  ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; state.INPUT_B  ;
+; -1.487 ; 1.000        ; 2.487          ; Min Period       ; CLK   ; Rise       ; state.INPUT_SS ;
+; 0.226  ; 0.442        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; state.COMPLETE ;
+; 0.226  ; 0.442        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; state.IDLE     ;
+; 0.226  ; 0.442        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; state.INPUT_A  ;
+; 0.226  ; 0.442        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; state.INPUT_B  ;
+; 0.226  ; 0.442        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; state.INPUT_SS ;
+; 0.228  ; 0.444        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; LED3~reg0      ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; A_reg[0]       ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; A_reg[1]       ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; A_reg[2]       ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; A_reg[3]       ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; B_reg[0]       ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; B_reg[1]       ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; B_reg[2]       ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; B_reg[3]       ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; KEY1_prev      ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; KEY1_pulse     ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; KEY1_sync      ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; KEY2_prev      ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; KEY2_pulse     ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; KEY2_sync      ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; KEY3_prev      ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; KEY3_pulse     ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; KEY3_sync      ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; LED2~reg0      ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; SS_reg[0]      ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; SS_reg[1]      ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; bit_counter[0] ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; bit_counter[1] ;
+; 0.276  ; 0.492        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; bit_counter[2] ;
+; 0.321  ; 0.505        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[0]       ;
+; 0.321  ; 0.505        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[1]       ;
+; 0.321  ; 0.505        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[2]       ;
+; 0.321  ; 0.505        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_prev      ;
+; 0.321  ; 0.505        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_pulse     ;
+; 0.321  ; 0.505        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_sync      ;
+; 0.321  ; 0.505        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY3_prev      ;
+; 0.321  ; 0.505        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY3_pulse     ;
+; 0.321  ; 0.505        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY3_sync      ;
+; 0.321  ; 0.505        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; LED2~reg0      ;
+; 0.321  ; 0.505        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; bit_counter[0] ;
+; 0.321  ; 0.505        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; bit_counter[1] ;
+; 0.321  ; 0.505        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; bit_counter[2] ;
+; 0.322  ; 0.506        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[3]       ;
+; 0.322  ; 0.506        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[0]       ;
+; 0.322  ; 0.506        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[1]       ;
+; 0.322  ; 0.506        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[2]       ;
+; 0.322  ; 0.506        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[3]       ;
+; 0.322  ; 0.506        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY2_prev      ;
+; 0.322  ; 0.506        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY2_pulse     ;
+; 0.322  ; 0.506        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY2_sync      ;
+; 0.322  ; 0.506        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; SS_reg[0]      ;
+; 0.322  ; 0.506        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; SS_reg[1]      ;
+; 0.368  ; 0.552        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; LED3~reg0      ;
+; 0.370  ; 0.554        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; state.COMPLETE ;
+; 0.370  ; 0.554        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; state.IDLE     ;
+; 0.370  ; 0.554        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; state.INPUT_A  ;
+; 0.370  ; 0.554        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; state.INPUT_B  ;
+; 0.370  ; 0.554        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; state.INPUT_SS ;
+; 0.454  ; 0.454        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[0]|clk   ;
+; 0.454  ; 0.454        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[1]|clk   ;
+; 0.454  ; 0.454        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[2]|clk   ;
+; 0.454  ; 0.454        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[3]|clk   ;
+; 0.454  ; 0.454        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[0]|clk   ;
+; 0.454  ; 0.454        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[1]|clk   ;
+; 0.454  ; 0.454        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[2]|clk   ;
+; 0.454  ; 0.454        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[3]|clk   ;
+; 0.454  ; 0.454        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_prev|clk  ;
+; 0.454  ; 0.454        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_pulse|clk ;
+; 0.454  ; 0.454        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_sync|clk  ;
+; 0.454  ; 0.454        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY2_prev|clk  ;
++--------+--------------+----------------+------------------+-------+------------+----------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; KEY0      ; CLK        ; 1.740 ; 2.223 ; Rise       ; CLK             ;
+; KEY1      ; CLK        ; 2.761 ; 3.010 ; Rise       ; CLK             ;
+; KEY2      ; CLK        ; 1.427 ; 1.972 ; Rise       ; CLK             ;
+; KEY3      ; CLK        ; 2.186 ; 2.532 ; Rise       ; CLK             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; KEY0      ; CLK        ; 0.328  ; 0.068  ; Rise       ; CLK             ;
+; KEY1      ; CLK        ; -2.292 ; -2.543 ; Rise       ; CLK             ;
+; KEY2      ; CLK        ; -1.048 ; -1.572 ; Rise       ; CLK             ;
+; KEY3      ; CLK        ; -1.743 ; -2.086 ; Rise       ; CLK             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; HEX0[*]   ; CLK        ; 10.127 ; 9.716  ; Rise       ; CLK             ;
+;  HEX0[0]  ; CLK        ; 9.015  ; 8.711  ; Rise       ; CLK             ;
+;  HEX0[1]  ; CLK        ; 9.157  ; 8.868  ; Rise       ; CLK             ;
+;  HEX0[2]  ; CLK        ; 10.127 ; 9.716  ; Rise       ; CLK             ;
+;  HEX0[3]  ; CLK        ; 9.579  ; 9.194  ; Rise       ; CLK             ;
+; LED0      ; CLK        ; 10.412 ; 10.342 ; Rise       ; CLK             ;
+; LED1      ; CLK        ; 10.713 ; 10.452 ; Rise       ; CLK             ;
+; LED2      ; CLK        ; 6.180  ; 6.061  ; Rise       ; CLK             ;
+; LED3      ; CLK        ; 6.660  ; 6.546  ; Rise       ; CLK             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; HEX0[*]   ; CLK        ; 6.272 ; 6.079 ; Rise       ; CLK             ;
+;  HEX0[0]  ; CLK        ; 6.790 ; 6.582 ; Rise       ; CLK             ;
+;  HEX0[1]  ; CLK        ; 7.097 ; 6.893 ; Rise       ; CLK             ;
+;  HEX0[2]  ; CLK        ; 6.272 ; 6.079 ; Rise       ; CLK             ;
+;  HEX0[3]  ; CLK        ; 7.301 ; 7.061 ; Rise       ; CLK             ;
+; LED0      ; CLK        ; 8.033 ; 7.993 ; Rise       ; CLK             ;
+; LED1      ; CLK        ; 7.313 ; 7.173 ; Rise       ; CLK             ;
+; LED2      ; CLK        ; 5.950 ; 5.834 ; Rise       ; CLK             ;
+; LED3      ; CLK        ; 6.410 ; 6.299 ; Rise       ; CLK             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
+---------------------------------------------
+; Slow 1200mV 0C Model Metastability Report ;
+---------------------------------------------
+No synchronizer chains to report.
+
+
++------------------------------------+
+; Fast 1200mV 0C Model Setup Summary ;
++-------+--------+-------------------+
+; Clock ; Slack  ; End Point TNS     ;
++-------+--------+-------------------+
+; CLK   ; -0.569 ; -7.191            ;
++-------+--------+-------------------+
+
+
++-----------------------------------+
+; Fast 1200mV 0C Model Hold Summary ;
++-------+-------+-------------------+
+; Clock ; Slack ; End Point TNS     ;
++-------+-------+-------------------+
+; CLK   ; 0.179 ; 0.000             ;
++-------+-------+-------------------+
+
+
+-----------------------------------------
+; Fast 1200mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Fast 1200mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Fast 1200mV 0C Model Minimum Pulse Width Summary ;
++-------+--------+---------------------------------+
+; Clock ; Slack  ; End Point TNS                   ;
++-------+--------+---------------------------------+
+; CLK   ; -3.000 ; -33.990                         ;
++-------+--------+---------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Setup: 'CLK'                                                                              ;
++--------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node      ; To Node        ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; -0.569 ; state.COMPLETE ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; -0.044     ; 1.512      ;
+; -0.568 ; state.COMPLETE ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; -0.044     ; 1.511      ;
+; -0.556 ; KEY2_pulse     ; B_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.507      ;
+; -0.556 ; KEY2_pulse     ; B_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.507      ;
+; -0.556 ; KEY2_pulse     ; B_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.507      ;
+; -0.533 ; state.INPUT_A  ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; -0.044     ; 1.476      ;
+; -0.532 ; state.INPUT_A  ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; -0.044     ; 1.475      ;
+; -0.516 ; KEY1_sync      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.470      ;
+; -0.514 ; KEY1_sync      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.468      ;
+; -0.512 ; KEY1_sync      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.466      ;
+; -0.497 ; state.IDLE     ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; -0.044     ; 1.440      ;
+; -0.496 ; state.IDLE     ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; -0.044     ; 1.439      ;
+; -0.481 ; KEY2_pulse     ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.154      ; 1.622      ;
+; -0.481 ; state.INPUT_A  ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.233     ; 1.235      ;
+; -0.480 ; KEY2_pulse     ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.154      ; 1.621      ;
+; -0.480 ; state.INPUT_A  ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.233     ; 1.234      ;
+; -0.477 ; state.INPUT_A  ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.233     ; 1.231      ;
+; -0.448 ; KEY1_prev      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.402      ;
+; -0.447 ; bit_counter[1] ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.398      ;
+; -0.446 ; KEY1_prev      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.400      ;
+; -0.445 ; bit_counter[1] ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.396      ;
+; -0.444 ; KEY1_prev      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.398      ;
+; -0.443 ; bit_counter[1] ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.394      ;
+; -0.388 ; KEY2_prev      ; B_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.339      ;
+; -0.388 ; KEY2_prev      ; B_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.339      ;
+; -0.388 ; KEY2_prev      ; B_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.339      ;
+; -0.372 ; state.INPUT_B  ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; -0.044     ; 1.315      ;
+; -0.371 ; state.INPUT_B  ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; -0.044     ; 1.314      ;
+; -0.369 ; state.IDLE     ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.233     ; 1.123      ;
+; -0.367 ; KEY2_sync      ; B_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.318      ;
+; -0.367 ; KEY2_sync      ; B_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.318      ;
+; -0.367 ; KEY2_sync      ; B_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.318      ;
+; -0.367 ; state.IDLE     ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.233     ; 1.121      ;
+; -0.365 ; state.IDLE     ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.233     ; 1.119      ;
+; -0.364 ; KEY1_pulse     ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.156      ; 1.507      ;
+; -0.363 ; KEY1_pulse     ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.156      ; 1.506      ;
+; -0.362 ; KEY2_pulse     ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.035     ; 1.314      ;
+; -0.360 ; KEY2_pulse     ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.035     ; 1.312      ;
+; -0.358 ; KEY2_pulse     ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.035     ; 1.310      ;
+; -0.358 ; bit_counter[0] ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.309      ;
+; -0.356 ; bit_counter[0] ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.307      ;
+; -0.354 ; bit_counter[1] ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.153      ; 1.494      ;
+; -0.354 ; bit_counter[0] ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.305      ;
+; -0.353 ; bit_counter[1] ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.153      ; 1.493      ;
+; -0.340 ; bit_counter[2] ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.291      ;
+; -0.338 ; bit_counter[2] ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.289      ;
+; -0.336 ; bit_counter[2] ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.287      ;
+; -0.335 ; state.INPUT_SS ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.233     ; 1.089      ;
+; -0.334 ; KEY3_prev      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.288      ;
+; -0.333 ; state.INPUT_SS ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.233     ; 1.087      ;
+; -0.332 ; KEY3_prev      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.286      ;
+; -0.331 ; state.INPUT_SS ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.233     ; 1.085      ;
+; -0.330 ; KEY3_prev      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.284      ;
+; -0.325 ; state.INPUT_SS ; SS_reg[1]      ; CLK          ; CLK         ; 1.000        ; -0.235     ; 1.077      ;
+; -0.325 ; state.INPUT_SS ; SS_reg[0]      ; CLK          ; CLK         ; 1.000        ; -0.235     ; 1.077      ;
+; -0.318 ; state.INPUT_B  ; B_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.234     ; 1.071      ;
+; -0.318 ; state.INPUT_B  ; B_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.234     ; 1.071      ;
+; -0.318 ; state.INPUT_B  ; B_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.234     ; 1.071      ;
+; -0.315 ; bit_counter[2] ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.153      ; 1.455      ;
+; -0.314 ; bit_counter[2] ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.153      ; 1.454      ;
+; -0.311 ; state.INPUT_A  ; state.COMPLETE ; CLK          ; CLK         ; 1.000        ; -0.044     ; 1.254      ;
+; -0.311 ; state.INPUT_A  ; state.IDLE     ; CLK          ; CLK         ; 1.000        ; -0.044     ; 1.254      ;
+; -0.310 ; state.INPUT_A  ; state.INPUT_A  ; CLK          ; CLK         ; 1.000        ; -0.044     ; 1.253      ;
+; -0.304 ; state.INPUT_B  ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.233     ; 1.058      ;
+; -0.303 ; state.INPUT_B  ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.233     ; 1.057      ;
+; -0.301 ; KEY1_pulse     ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.255      ;
+; -0.300 ; state.INPUT_B  ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.233     ; 1.054      ;
+; -0.299 ; KEY1_pulse     ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.253      ;
+; -0.298 ; KEY3_pulse     ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.156      ; 1.441      ;
+; -0.297 ; KEY3_pulse     ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.156      ; 1.440      ;
+; -0.297 ; KEY1_pulse     ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.251      ;
+; -0.284 ; KEY3_sync      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.238      ;
+; -0.282 ; KEY3_sync      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.236      ;
+; -0.280 ; KEY3_sync      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.234      ;
+; -0.248 ; bit_counter[0] ; state.INPUT_B  ; CLK          ; CLK         ; 1.000        ; 0.153      ; 1.388      ;
+; -0.247 ; bit_counter[0] ; state.INPUT_SS ; CLK          ; CLK         ; 1.000        ; 0.153      ; 1.387      ;
+; -0.243 ; KEY1_sync      ; A_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.194      ;
+; -0.243 ; KEY1_sync      ; A_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.194      ;
+; -0.243 ; KEY1_sync      ; A_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.194      ;
+; -0.214 ; KEY1_prev      ; A_reg[2]       ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.165      ;
+; -0.214 ; KEY1_prev      ; A_reg[1]       ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.165      ;
+; -0.214 ; KEY1_prev      ; A_reg[0]       ; CLK          ; CLK         ; 1.000        ; -0.036     ; 1.165      ;
+; -0.214 ; state.COMPLETE ; state.COMPLETE ; CLK          ; CLK         ; 1.000        ; -0.044     ; 1.157      ;
+; -0.214 ; state.COMPLETE ; state.IDLE     ; CLK          ; CLK         ; 1.000        ; -0.044     ; 1.157      ;
+; -0.213 ; state.COMPLETE ; state.INPUT_A  ; CLK          ; CLK         ; 1.000        ; -0.044     ; 1.156      ;
+; -0.208 ; state.INPUT_SS ; LED3~reg0      ; CLK          ; CLK         ; 1.000        ; -0.042     ; 1.153      ;
+; -0.207 ; KEY2_prev      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.035     ; 1.159      ;
+; -0.206 ; state.INPUT_A  ; LED3~reg0      ; CLK          ; CLK         ; 1.000        ; -0.042     ; 1.151      ;
+; -0.205 ; KEY2_prev      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.035     ; 1.157      ;
+; -0.204 ; KEY2_sync      ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.035     ; 1.156      ;
+; -0.203 ; KEY2_prev      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.035     ; 1.155      ;
+; -0.202 ; KEY2_sync      ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.035     ; 1.154      ;
+; -0.200 ; KEY2_sync      ; bit_counter[2] ; CLK          ; CLK         ; 1.000        ; -0.035     ; 1.152      ;
+; -0.192 ; KEY3_prev      ; SS_reg[1]      ; CLK          ; CLK         ; 1.000        ; -0.035     ; 1.144      ;
+; -0.192 ; KEY3_prev      ; SS_reg[0]      ; CLK          ; CLK         ; 1.000        ; -0.035     ; 1.144      ;
+; -0.187 ; state.INPUT_A  ; A_reg[3]       ; CLK          ; CLK         ; 1.000        ; -0.235     ; 0.939      ;
+; -0.170 ; KEY3_pulse     ; SS_reg[1]      ; CLK          ; CLK         ; 1.000        ; -0.035     ; 1.122      ;
+; -0.170 ; KEY3_pulse     ; SS_reg[0]      ; CLK          ; CLK         ; 1.000        ; -0.035     ; 1.122      ;
+; -0.167 ; KEY3_pulse     ; bit_counter[0] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.121      ;
+; -0.165 ; KEY3_pulse     ; bit_counter[1] ; CLK          ; CLK         ; 1.000        ; -0.033     ; 1.119      ;
++--------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+
+
++---------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Hold: 'CLK'                                                                              ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node      ; To Node        ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+; 0.179 ; state.INPUT_A  ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.307      ;
+; 0.179 ; state.INPUT_SS ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.307      ;
+; 0.179 ; state.COMPLETE ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.307      ;
+; 0.179 ; state.IDLE     ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.307      ;
+; 0.179 ; state.INPUT_B  ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.307      ;
+; 0.179 ; LED3~reg0      ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.307      ;
+; 0.187 ; bit_counter[0] ; bit_counter[0] ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; bit_counter[2] ; bit_counter[2] ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; bit_counter[1] ; bit_counter[1] ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; LED2~reg0      ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.201 ; KEY3_sync      ; KEY3_prev      ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.321      ;
+; 0.202 ; KEY3_sync      ; KEY3_pulse     ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.322      ;
+; 0.207 ; B_reg[1]       ; B_reg[0]       ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.327      ;
+; 0.216 ; KEY1_prev      ; KEY1_pulse     ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.336      ;
+; 0.217 ; KEY2_prev      ; KEY2_pulse     ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.337      ;
+; 0.260 ; KEY3_prev      ; KEY3_pulse     ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.380      ;
+; 0.263 ; SS_reg[1]      ; SS_reg[0]      ; CLK          ; CLK         ; 0.000        ; 0.037      ; 0.384      ;
+; 0.266 ; A_reg[2]       ; A_reg[1]       ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.386      ;
+; 0.272 ; KEY2_sync      ; KEY2_pulse     ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.392      ;
+; 0.275 ; KEY1_sync      ; KEY1_pulse     ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.395      ;
+; 0.281 ; KEY2_sync      ; KEY2_prev      ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.401      ;
+; 0.283 ; KEY3_pulse     ; SS_reg[1]      ; CLK          ; CLK         ; 0.000        ; 0.038      ; 0.405      ;
+; 0.286 ; KEY1_sync      ; KEY1_prev      ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.406      ;
+; 0.308 ; A_reg[1]       ; A_reg[0]       ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.428      ;
+; 0.314 ; state.INPUT_A  ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.442      ;
+; 0.336 ; KEY1_pulse     ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.236      ; 0.656      ;
+; 0.351 ; A_reg[3]       ; A_reg[2]       ; CLK          ; CLK         ; 0.000        ; 0.035      ; 0.470      ;
+; 0.361 ; bit_counter[0] ; bit_counter[1] ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.481      ;
+; 0.378 ; KEY3_pulse     ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.236      ; 0.698      ;
+; 0.397 ; bit_counter[0] ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.235      ; 0.716      ;
+; 0.399 ; KEY2_pulse     ; B_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.035      ; 0.518      ;
+; 0.406 ; bit_counter[1] ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.235      ; 0.725      ;
+; 0.437 ; KEY1_pulse     ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.236      ; 0.757      ;
+; 0.446 ; KEY3_pulse     ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.238      ; 0.768      ;
+; 0.457 ; bit_counter[2] ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.235      ; 0.776      ;
+; 0.470 ; A_reg[3]       ; A_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.590      ;
+; 0.474 ; bit_counter[0] ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.233      ; 0.791      ;
+; 0.475 ; bit_counter[1] ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.233      ; 0.792      ;
+; 0.482 ; state.IDLE     ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; -0.153     ; 0.413      ;
+; 0.498 ; bit_counter[1] ; bit_counter[2] ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.618      ;
+; 0.499 ; KEY1_pulse     ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.238      ; 0.821      ;
+; 0.511 ; KEY1_pulse     ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; 0.039      ; 0.634      ;
+; 0.512 ; B_reg[3]       ; B_reg[2]       ; CLK          ; CLK         ; 0.000        ; 0.037      ; 0.633      ;
+; 0.527 ; KEY1_pulse     ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.236      ; 0.847      ;
+; 0.528 ; KEY2_pulse     ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.234      ; 0.846      ;
+; 0.529 ; KEY1_pulse     ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.236      ; 0.849      ;
+; 0.531 ; state.INPUT_SS ; SS_reg[1]      ; CLK          ; CLK         ; 0.000        ; -0.154     ; 0.461      ;
+; 0.531 ; state.INPUT_SS ; SS_reg[0]      ; CLK          ; CLK         ; 0.000        ; -0.154     ; 0.461      ;
+; 0.531 ; bit_counter[0] ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.233      ; 0.848      ;
+; 0.532 ; KEY1_pulse     ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.236      ; 0.852      ;
+; 0.532 ; bit_counter[0] ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.233      ; 0.849      ;
+; 0.533 ; bit_counter[1] ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.233      ; 0.850      ;
+; 0.533 ; bit_counter[1] ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.233      ; 0.850      ;
+; 0.538 ; B_reg[3]       ; B_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.658      ;
+; 0.547 ; bit_counter[2] ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.233      ; 0.864      ;
+; 0.557 ; state.INPUT_SS ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.046      ; 0.687      ;
+; 0.559 ; KEY1_pulse     ; A_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.037      ; 0.680      ;
+; 0.566 ; KEY1_prev      ; A_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.037      ; 0.687      ;
+; 0.575 ; B_reg[2]       ; B_reg[1]       ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.695      ;
+; 0.584 ; KEY2_prev      ; B_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.035      ; 0.703      ;
+; 0.588 ; state.INPUT_B  ; B_reg[3]       ; CLK          ; CLK         ; 0.000        ; -0.155     ; 0.517      ;
+; 0.591 ; bit_counter[2] ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.233      ; 0.908      ;
+; 0.592 ; bit_counter[2] ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.233      ; 0.909      ;
+; 0.595 ; state.COMPLETE ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.723      ;
+; 0.600 ; bit_counter[1] ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.233      ; 0.917      ;
+; 0.601 ; bit_counter[1] ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.233      ; 0.918      ;
+; 0.601 ; bit_counter[0] ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.721      ;
+; 0.606 ; bit_counter[0] ; bit_counter[2] ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.726      ;
+; 0.607 ; KEY2_sync      ; B_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.035      ; 0.726      ;
+; 0.608 ; KEY1_sync      ; A_reg[3]       ; CLK          ; CLK         ; 0.000        ; 0.037      ; 0.729      ;
+; 0.611 ; KEY2_pulse     ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.236      ; 0.931      ;
+; 0.613 ; state.IDLE     ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.741      ;
+; 0.613 ; bit_counter[1] ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.733      ;
+; 0.614 ; state.IDLE     ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.742      ;
+; 0.615 ; KEY3_pulse     ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.236      ; 0.935      ;
+; 0.616 ; KEY3_pulse     ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.236      ; 0.936      ;
+; 0.619 ; state.INPUT_B  ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.747      ;
+; 0.626 ; state.INPUT_SS ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.754      ;
+; 0.661 ; bit_counter[2] ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; 0.036      ; 0.781      ;
+; 0.665 ; state.COMPLETE ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.046      ; 0.795      ;
+; 0.674 ; bit_counter[2] ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.233      ; 0.991      ;
+; 0.676 ; bit_counter[2] ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.233      ; 0.993      ;
+; 0.684 ; state.INPUT_SS ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.812      ;
+; 0.684 ; state.INPUT_SS ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.812      ;
+; 0.714 ; state.IDLE     ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.842      ;
+; 0.714 ; bit_counter[0] ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.233      ; 1.031      ;
+; 0.716 ; bit_counter[0] ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.233      ; 1.033      ;
+; 0.739 ; state.INPUT_A  ; A_reg[3]       ; CLK          ; CLK         ; 0.000        ; -0.155     ; 0.668      ;
+; 0.764 ; state.INPUT_SS ; LED2~reg0      ; CLK          ; CLK         ; 0.000        ; -0.153     ; 0.695      ;
+; 0.765 ; KEY2_pulse     ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.234      ; 1.083      ;
+; 0.766 ; KEY2_pulse     ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.234      ; 1.084      ;
+; 0.770 ; state.INPUT_SS ; bit_counter[2] ; CLK          ; CLK         ; 0.000        ; -0.153     ; 0.701      ;
+; 0.775 ; state.INPUT_SS ; bit_counter[1] ; CLK          ; CLK         ; 0.000        ; -0.153     ; 0.706      ;
+; 0.776 ; state.INPUT_SS ; bit_counter[0] ; CLK          ; CLK         ; 0.000        ; -0.153     ; 0.707      ;
+; 0.778 ; KEY3_pulse     ; state.INPUT_SS ; CLK          ; CLK         ; 0.000        ; 0.236      ; 1.098      ;
+; 0.780 ; KEY3_pulse     ; state.INPUT_B  ; CLK          ; CLK         ; 0.000        ; 0.236      ; 1.100      ;
+; 0.809 ; state.INPUT_B  ; LED3~reg0      ; CLK          ; CLK         ; 0.000        ; 0.046      ; 0.939      ;
+; 0.824 ; state.INPUT_B  ; state.INPUT_A  ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.952      ;
+; 0.824 ; state.INPUT_B  ; state.IDLE     ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.952      ;
+; 0.825 ; state.INPUT_B  ; state.COMPLETE ; CLK          ; CLK         ; 0.000        ; 0.044      ; 0.953      ;
++-------+----------------+----------------+--------------+-------------+--------------+------------+------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Minimum Pulse Width: 'CLK'                                                            ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------+
+; Slack  ; Actual Width ; Required Width ; Type             ; Clock ; Clock Edge ; Target                    ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------+
+; -3.000 ; 1.000        ; 4.000          ; Port Rate        ; CLK   ; Rise       ; CLK                       ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; A_reg[0]                  ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; A_reg[1]                  ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; A_reg[2]                  ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; A_reg[3]                  ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; B_reg[0]                  ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; B_reg[1]                  ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; B_reg[2]                  ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; B_reg[3]                  ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; KEY1_prev                 ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; KEY1_pulse                ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; KEY1_sync                 ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; KEY2_prev                 ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; KEY2_pulse                ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; KEY2_sync                 ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; KEY3_prev                 ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; KEY3_pulse                ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; KEY3_sync                 ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; LED2~reg0                 ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; LED3~reg0                 ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; SS_reg[0]                 ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; SS_reg[1]                 ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; bit_counter[0]            ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; bit_counter[1]            ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; bit_counter[2]            ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; state.COMPLETE            ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; state.IDLE                ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; state.INPUT_A             ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; state.INPUT_B             ;
+; -1.000 ; 1.000        ; 2.000          ; Min Period       ; CLK   ; Rise       ; state.INPUT_SS            ;
+; -0.089 ; 0.095        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; state.COMPLETE            ;
+; -0.089 ; 0.095        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; state.IDLE                ;
+; -0.089 ; 0.095        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; state.INPUT_A             ;
+; -0.089 ; 0.095        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; state.INPUT_B             ;
+; -0.089 ; 0.095        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; state.INPUT_SS            ;
+; -0.087 ; 0.097        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; LED3~reg0                 ;
+; -0.064 ; 0.120        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[0]                  ;
+; -0.064 ; 0.120        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[1]                  ;
+; -0.064 ; 0.120        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[2]                  ;
+; -0.064 ; 0.120        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_prev                 ;
+; -0.064 ; 0.120        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_pulse                ;
+; -0.064 ; 0.120        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_sync                 ;
+; -0.064 ; 0.120        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY3_prev                 ;
+; -0.064 ; 0.120        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY3_pulse                ;
+; -0.064 ; 0.120        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY3_sync                 ;
+; -0.063 ; 0.121        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[3]                  ;
+; -0.063 ; 0.121        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[0]                  ;
+; -0.063 ; 0.121        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[1]                  ;
+; -0.063 ; 0.121        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[2]                  ;
+; -0.063 ; 0.121        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[3]                  ;
+; -0.063 ; 0.121        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY2_prev                 ;
+; -0.063 ; 0.121        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY2_pulse                ;
+; -0.063 ; 0.121        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; KEY2_sync                 ;
+; -0.063 ; 0.121        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; LED2~reg0                 ;
+; -0.063 ; 0.121        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; SS_reg[0]                 ;
+; -0.063 ; 0.121        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; SS_reg[1]                 ;
+; -0.063 ; 0.121        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; bit_counter[0]            ;
+; -0.063 ; 0.121        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; bit_counter[1]            ;
+; -0.063 ; 0.121        ; 0.184          ; Low Pulse Width  ; CLK   ; Rise       ; bit_counter[2]            ;
+; 0.091  ; 0.091        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; state.COMPLETE|clk        ;
+; 0.091  ; 0.091        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; state.IDLE|clk            ;
+; 0.091  ; 0.091        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; state.INPUT_A|clk         ;
+; 0.091  ; 0.091        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; state.INPUT_B|clk         ;
+; 0.091  ; 0.091        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; state.INPUT_SS|clk        ;
+; 0.093  ; 0.093        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; LED3~reg0|clk             ;
+; 0.116  ; 0.116        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[0]|clk              ;
+; 0.116  ; 0.116        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[1]|clk              ;
+; 0.116  ; 0.116        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[2]|clk              ;
+; 0.116  ; 0.116        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_prev|clk             ;
+; 0.116  ; 0.116        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_pulse|clk            ;
+; 0.116  ; 0.116        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY1_sync|clk             ;
+; 0.116  ; 0.116        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY3_prev|clk             ;
+; 0.116  ; 0.116        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY3_pulse|clk            ;
+; 0.116  ; 0.116        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY3_sync|clk             ;
+; 0.117  ; 0.117        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; A_reg[3]|clk              ;
+; 0.117  ; 0.117        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[0]|clk              ;
+; 0.117  ; 0.117        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[1]|clk              ;
+; 0.117  ; 0.117        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[2]|clk              ;
+; 0.117  ; 0.117        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; B_reg[3]|clk              ;
+; 0.117  ; 0.117        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY2_prev|clk             ;
+; 0.117  ; 0.117        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY2_pulse|clk            ;
+; 0.117  ; 0.117        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; KEY2_sync|clk             ;
+; 0.117  ; 0.117        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; LED2~reg0|clk             ;
+; 0.117  ; 0.117        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; SS_reg[0]|clk             ;
+; 0.117  ; 0.117        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; SS_reg[1]|clk             ;
+; 0.117  ; 0.117        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; bit_counter[0]|clk        ;
+; 0.117  ; 0.117        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; bit_counter[1]|clk        ;
+; 0.117  ; 0.117        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; bit_counter[2]|clk        ;
+; 0.120  ; 0.120        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; CLK~input|o               ;
+; 0.139  ; 0.139        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; CLK~inputclkctrl|inclk[0] ;
+; 0.139  ; 0.139        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; CLK~inputclkctrl|outclk   ;
+; 0.500  ; 0.500        ; 0.000          ; High Pulse Width ; CLK   ; Rise       ; CLK~input|i               ;
+; 0.500  ; 0.500        ; 0.000          ; Low Pulse Width  ; CLK   ; Rise       ; CLK~input|i               ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; A_reg[3]                  ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; B_reg[0]                  ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; B_reg[1]                  ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; B_reg[2]                  ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; B_reg[3]                  ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; KEY2_prev                 ;
+; 0.660  ; 0.876        ; 0.216          ; High Pulse Width ; CLK   ; Rise       ; KEY2_pulse                ;
++--------+--------------+----------------+------------------+-------+------------+---------------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; KEY0      ; CLK        ; 0.901 ; 1.164 ; Rise       ; CLK             ;
+; KEY1      ; CLK        ; 1.465 ; 1.969 ; Rise       ; CLK             ;
+; KEY2      ; CLK        ; 0.787 ; 1.018 ; Rise       ; CLK             ;
+; KEY3      ; CLK        ; 1.214 ; 1.734 ; Rise       ; CLK             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; KEY0      ; CLK        ; 0.074  ; -0.205 ; Rise       ; CLK             ;
+; KEY1      ; CLK        ; -1.235 ; -1.741 ; Rise       ; CLK             ;
+; KEY2      ; CLK        ; -0.602 ; -0.838 ; Rise       ; CLK             ;
+; KEY3      ; CLK        ; -0.996 ; -1.516 ; Rise       ; CLK             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Clock to Output Times                                                 ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; HEX0[*]   ; CLK        ; 4.849 ; 4.944 ; Rise       ; CLK             ;
+;  HEX0[0]  ; CLK        ; 4.385 ; 4.489 ; Rise       ; CLK             ;
+;  HEX0[1]  ; CLK        ; 4.415 ; 4.473 ; Rise       ; CLK             ;
+;  HEX0[2]  ; CLK        ; 4.849 ; 4.944 ; Rise       ; CLK             ;
+;  HEX0[3]  ; CLK        ; 4.558 ; 4.622 ; Rise       ; CLK             ;
+; LED0      ; CLK        ; 5.445 ; 5.528 ; Rise       ; CLK             ;
+; LED1      ; CLK        ; 5.089 ; 5.158 ; Rise       ; CLK             ;
+; LED2      ; CLK        ; 3.181 ; 3.234 ; Rise       ; CLK             ;
+; LED3      ; CLK        ; 3.383 ; 3.437 ; Rise       ; CLK             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; HEX0[*]   ; CLK        ; 3.214 ; 3.247 ; Rise       ; CLK             ;
+;  HEX0[0]  ; CLK        ; 3.415 ; 3.510 ; Rise       ; CLK             ;
+;  HEX0[1]  ; CLK        ; 3.576 ; 3.632 ; Rise       ; CLK             ;
+;  HEX0[2]  ; CLK        ; 3.214 ; 3.247 ; Rise       ; CLK             ;
+;  HEX0[3]  ; CLK        ; 3.632 ; 3.694 ; Rise       ; CLK             ;
+; LED0      ; CLK        ; 4.430 ; 4.434 ; Rise       ; CLK             ;
+; LED1      ; CLK        ; 3.689 ; 3.707 ; Rise       ; CLK             ;
+; LED2      ; CLK        ; 3.079 ; 3.131 ; Rise       ; CLK             ;
+; LED3      ; CLK        ; 3.274 ; 3.326 ; Rise       ; CLK             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
+---------------------------------------------
+; Fast 1200mV 0C Model Metastability Report ;
+---------------------------------------------
+No synchronizer chains to report.
+
+
++-------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                           ;
++------------------+---------+-------+----------+---------+---------------------+
+; Clock            ; Setup   ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+---------+-------+----------+---------+---------------------+
+; Worst-case Slack ; -2.663  ; 0.179 ; N/A      ; N/A     ; -3.000              ;
+;  CLK             ; -2.663  ; 0.179 ; N/A      ; N/A     ; -3.000              ;
+; Design-wide TNS  ; -44.278 ; 0.0   ; 0.0      ; 0.0     ; -46.123             ;
+;  CLK             ; -44.278 ; 0.000 ; N/A      ; N/A     ; -46.123             ;
++------------------+---------+-------+----------+---------+---------------------+
+
+
++-----------------------------------------------------------------------+
+; Setup Times                                                           ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; KEY0      ; CLK        ; 1.931 ; 2.223 ; Rise       ; CLK             ;
+; KEY1      ; CLK        ; 3.140 ; 3.445 ; Rise       ; CLK             ;
+; KEY2      ; CLK        ; 1.587 ; 1.972 ; Rise       ; CLK             ;
+; KEY3      ; CLK        ; 2.539 ; 2.913 ; Rise       ; CLK             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Hold Times                                                              ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; KEY0      ; CLK        ; 0.328  ; 0.187  ; Rise       ; CLK             ;
+; KEY1      ; CLK        ; -1.235 ; -1.741 ; Rise       ; CLK             ;
+; KEY2      ; CLK        ; -0.602 ; -0.838 ; Rise       ; CLK             ;
+; KEY3      ; CLK        ; -0.996 ; -1.516 ; Rise       ; CLK             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-------------------------------------------------------------------------+
+; Clock to Output Times                                                   ;
++-----------+------------+--------+--------+------------+-----------------+
+; Data Port ; Clock Port ; Rise   ; Fall   ; Clock Edge ; Clock Reference ;
++-----------+------------+--------+--------+------------+-----------------+
+; HEX0[*]   ; CLK        ; 10.921 ; 10.684 ; Rise       ; CLK             ;
+;  HEX0[0]  ; CLK        ; 9.736  ; 9.547  ; Rise       ; CLK             ;
+;  HEX0[1]  ; CLK        ; 9.923  ; 9.732  ; Rise       ; CLK             ;
+;  HEX0[2]  ; CLK        ; 10.921 ; 10.684 ; Rise       ; CLK             ;
+;  HEX0[3]  ; CLK        ; 10.371 ; 10.107 ; Rise       ; CLK             ;
+; LED0      ; CLK        ; 11.377 ; 11.384 ; Rise       ; CLK             ;
+; LED1      ; CLK        ; 11.572 ; 11.406 ; Rise       ; CLK             ;
+; LED2      ; CLK        ; 6.791  ; 6.707  ; Rise       ; CLK             ;
+; LED3      ; CLK        ; 7.300  ; 7.221  ; Rise       ; CLK             ;
++-----------+------------+--------+--------+------------+-----------------+
+
+
++-----------------------------------------------------------------------+
+; Minimum Clock to Output Times                                         ;
++-----------+------------+-------+-------+------------+-----------------+
+; Data Port ; Clock Port ; Rise  ; Fall  ; Clock Edge ; Clock Reference ;
++-----------+------------+-------+-------+------------+-----------------+
+; HEX0[*]   ; CLK        ; 3.214 ; 3.247 ; Rise       ; CLK             ;
+;  HEX0[0]  ; CLK        ; 3.415 ; 3.510 ; Rise       ; CLK             ;
+;  HEX0[1]  ; CLK        ; 3.576 ; 3.632 ; Rise       ; CLK             ;
+;  HEX0[2]  ; CLK        ; 3.214 ; 3.247 ; Rise       ; CLK             ;
+;  HEX0[3]  ; CLK        ; 3.632 ; 3.694 ; Rise       ; CLK             ;
+; LED0      ; CLK        ; 4.430 ; 4.434 ; Rise       ; CLK             ;
+; LED1      ; CLK        ; 3.689 ; 3.707 ; Rise       ; CLK             ;
+; LED2      ; CLK        ; 3.079 ; 3.131 ; Rise       ; CLK             ;
+; LED3      ; CLK        ; 3.274 ; 3.326 ; Rise       ; CLK             ;
++-----------+------------+-------+-------+------------+-----------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Board Trace Model Assignments                                                                                                                                                                                                                                                                                                                                                                                    ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; Pin           ; I/O Standard ; Near Tline Length ; Near Tline L per Length ; Near Tline C per Length ; Near Series R ; Near Differential R ; Near Pull-up R ; Near Pull-down R ; Near C ; Far Tline Length ; Far Tline L per Length ; Far Tline C per Length ; Far Series R ; Far Pull-up R ; Far Pull-down R ; Far C ; Termination Voltage ; Far Differential R ; EBD File Name ; EBD Signal Name ; EBD Far-end ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; LED0          ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LED1          ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LED2          ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LED3          ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; HEX0[0]       ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; HEX0[1]       ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; HEX0[2]       ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; HEX0[3]       ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_DCLK~ ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+
+
++----------------------------------------------------------------------------+
+; Input Transition Times                                                     ;
++-------------------------+--------------+-----------------+-----------------+
+; Pin                     ; I/O Standard ; 10-90 Rise Time ; 90-10 Fall Time ;
++-------------------------+--------------+-----------------+-----------------+
+; CLK                     ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; KEY0                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; KEY2                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; KEY1                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; KEY3                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_ASDO_DATA1~     ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_FLASH_nCE_nCSO~ ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_DATA0~          ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
++-------------------------+--------------+-----------------+-----------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1200mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; LED0          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.8e-09 V                    ; 2.33 V              ; -0.00425 V          ; 0.168 V                              ; 0.058 V                              ; 3.12e-09 s                  ; 2.87e-09 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.8e-09 V                   ; 2.33 V             ; -0.00425 V         ; 0.168 V                             ; 0.058 V                             ; 3.12e-09 s                 ; 2.87e-09 s                 ; Yes                       ; Yes                       ;
+; LED1          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.8e-09 V                    ; 2.37 V              ; -0.00373 V          ; 0.104 V                              ; 0.011 V                              ; 4.34e-10 s                  ; 3.82e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.8e-09 V                   ; 2.37 V             ; -0.00373 V         ; 0.104 V                             ; 0.011 V                             ; 4.34e-10 s                 ; 3.82e-10 s                 ; Yes                       ; Yes                       ;
+; LED2          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.8e-09 V                    ; 2.37 V              ; -0.00373 V          ; 0.104 V                              ; 0.011 V                              ; 4.34e-10 s                  ; 3.82e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.8e-09 V                   ; 2.37 V             ; -0.00373 V         ; 0.104 V                             ; 0.011 V                             ; 4.34e-10 s                 ; 3.82e-10 s                 ; Yes                       ; Yes                       ;
+; LED3          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.8e-09 V                    ; 2.37 V              ; -0.00373 V          ; 0.104 V                              ; 0.011 V                              ; 4.34e-10 s                  ; 3.82e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.8e-09 V                   ; 2.37 V             ; -0.00373 V         ; 0.104 V                             ; 0.011 V                             ; 4.34e-10 s                 ; 3.82e-10 s                 ; Yes                       ; Yes                       ;
+; HEX0[0]       ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.8e-09 V                    ; 2.37 V              ; -0.00373 V          ; 0.104 V                              ; 0.011 V                              ; 4.34e-10 s                  ; 3.82e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.8e-09 V                   ; 2.37 V             ; -0.00373 V         ; 0.104 V                             ; 0.011 V                             ; 4.34e-10 s                 ; 3.82e-10 s                 ; Yes                       ; Yes                       ;
+; HEX0[1]       ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.8e-09 V                    ; 2.37 V              ; -0.00373 V          ; 0.104 V                              ; 0.011 V                              ; 4.34e-10 s                  ; 3.82e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.8e-09 V                   ; 2.37 V             ; -0.00373 V         ; 0.104 V                             ; 0.011 V                             ; 4.34e-10 s                 ; 3.82e-10 s                 ; Yes                       ; Yes                       ;
+; HEX0[2]       ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.8e-09 V                    ; 2.37 V              ; -0.00373 V          ; 0.104 V                              ; 0.011 V                              ; 4.34e-10 s                  ; 3.82e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.8e-09 V                   ; 2.37 V             ; -0.00373 V         ; 0.104 V                             ; 0.011 V                             ; 4.34e-10 s                 ; 3.82e-10 s                 ; Yes                       ; Yes                       ;
+; HEX0[3]       ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.8e-09 V                    ; 2.37 V              ; -0.00373 V          ; 0.104 V                              ; 0.011 V                              ; 4.34e-10 s                  ; 3.82e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.8e-09 V                   ; 2.37 V             ; -0.00373 V         ; 0.104 V                             ; 0.011 V                             ; 4.34e-10 s                 ; 3.82e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_DCLK~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.74e-09 V                   ; 2.37 V              ; -0.0346 V           ; 0.198 V                              ; 0.094 V                              ; 3.14e-10 s                  ; 2.92e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.74e-09 V                  ; 2.37 V             ; -0.0346 V          ; 0.198 V                             ; 0.094 V                             ; 3.14e-10 s                 ; 2.92e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.57e-09 V                   ; 2.37 V              ; -0.00683 V          ; 0.171 V                              ; 0.018 V                              ; 4.97e-10 s                  ; 6.66e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.57e-09 V                  ; 2.37 V             ; -0.00683 V         ; 0.171 V                             ; 0.018 V                             ; 4.97e-10 s                 ; 6.66e-10 s                 ; Yes                       ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1200mv 85c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; LED0          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.85e-07 V                   ; 2.33 V              ; -0.00229 V          ; 0.111 V                              ; 0.057 V                              ; 3.78e-09 s                  ; 3.5e-09 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 2.85e-07 V                  ; 2.33 V             ; -0.00229 V         ; 0.111 V                             ; 0.057 V                             ; 3.78e-09 s                 ; 3.5e-09 s                  ; Yes                       ; Yes                       ;
+; LED1          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.85e-07 V                   ; 2.35 V              ; -0.0123 V           ; 0.144 V                              ; 0.042 V                              ; 4.81e-10 s                  ; 4.81e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.85e-07 V                  ; 2.35 V             ; -0.0123 V          ; 0.144 V                             ; 0.042 V                             ; 4.81e-10 s                 ; 4.81e-10 s                 ; Yes                       ; Yes                       ;
+; LED2          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.85e-07 V                   ; 2.35 V              ; -0.0123 V           ; 0.144 V                              ; 0.042 V                              ; 4.81e-10 s                  ; 4.81e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.85e-07 V                  ; 2.35 V             ; -0.0123 V          ; 0.144 V                             ; 0.042 V                             ; 4.81e-10 s                 ; 4.81e-10 s                 ; Yes                       ; Yes                       ;
+; LED3          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.85e-07 V                   ; 2.35 V              ; -0.0123 V           ; 0.144 V                              ; 0.042 V                              ; 4.81e-10 s                  ; 4.81e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.85e-07 V                  ; 2.35 V             ; -0.0123 V          ; 0.144 V                             ; 0.042 V                             ; 4.81e-10 s                 ; 4.81e-10 s                 ; Yes                       ; Yes                       ;
+; HEX0[0]       ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.85e-07 V                   ; 2.35 V              ; -0.0123 V           ; 0.144 V                              ; 0.042 V                              ; 4.81e-10 s                  ; 4.81e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.85e-07 V                  ; 2.35 V             ; -0.0123 V          ; 0.144 V                             ; 0.042 V                             ; 4.81e-10 s                 ; 4.81e-10 s                 ; Yes                       ; Yes                       ;
+; HEX0[1]       ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.85e-07 V                   ; 2.35 V              ; -0.0123 V           ; 0.144 V                              ; 0.042 V                              ; 4.81e-10 s                  ; 4.81e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.85e-07 V                  ; 2.35 V             ; -0.0123 V          ; 0.144 V                             ; 0.042 V                             ; 4.81e-10 s                 ; 4.81e-10 s                 ; Yes                       ; Yes                       ;
+; HEX0[2]       ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.85e-07 V                   ; 2.35 V              ; -0.0123 V           ; 0.144 V                              ; 0.042 V                              ; 4.81e-10 s                  ; 4.81e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.85e-07 V                  ; 2.35 V             ; -0.0123 V          ; 0.144 V                             ; 0.042 V                             ; 4.81e-10 s                 ; 4.81e-10 s                 ; Yes                       ; Yes                       ;
+; HEX0[3]       ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.85e-07 V                   ; 2.35 V              ; -0.0123 V           ; 0.144 V                              ; 0.042 V                              ; 4.81e-10 s                  ; 4.81e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.85e-07 V                  ; 2.35 V             ; -0.0123 V          ; 0.144 V                             ; 0.042 V                             ; 4.81e-10 s                 ; 4.81e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_DCLK~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.55e-07 V                   ; 2.35 V              ; -0.00259 V          ; 0.097 V                              ; 0.005 V                              ; 4.49e-10 s                  ; 3.86e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.55e-07 V                  ; 2.35 V             ; -0.00259 V         ; 0.097 V                             ; 0.005 V                             ; 4.49e-10 s                 ; 3.86e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 2.54e-07 V                   ; 2.34 V              ; -0.00774 V          ; 0.109 V                              ; 0.026 V                              ; 6.58e-10 s                  ; 8.24e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 2.54e-07 V                  ; 2.34 V             ; -0.00774 V         ; 0.109 V                             ; 0.026 V                             ; 6.58e-10 s                 ; 8.24e-10 s                 ; Yes                       ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Fast 1200mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; LED0          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.64 V              ; -0.0113 V           ; 0.208 V                              ; 0.179 V                              ; 2.38e-09 s                  ; 2.23e-09 s                  ; No                         ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.64 V             ; -0.0113 V          ; 0.208 V                             ; 0.179 V                             ; 2.38e-09 s                 ; 2.23e-09 s                 ; No                        ; Yes                       ;
+; LED1          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.72 V              ; -0.0349 V           ; 0.173 V                              ; 0.1 V                                ; 2.72e-10 s                  ; 2.69e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.72 V             ; -0.0349 V          ; 0.173 V                             ; 0.1 V                               ; 2.72e-10 s                 ; 2.69e-10 s                 ; Yes                       ; Yes                       ;
+; LED2          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.72 V              ; -0.0349 V           ; 0.173 V                              ; 0.1 V                                ; 2.72e-10 s                  ; 2.69e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.72 V             ; -0.0349 V          ; 0.173 V                             ; 0.1 V                               ; 2.72e-10 s                 ; 2.69e-10 s                 ; Yes                       ; Yes                       ;
+; LED3          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.72 V              ; -0.0349 V           ; 0.173 V                              ; 0.1 V                                ; 2.72e-10 s                  ; 2.69e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.72 V             ; -0.0349 V          ; 0.173 V                             ; 0.1 V                               ; 2.72e-10 s                 ; 2.69e-10 s                 ; Yes                       ; Yes                       ;
+; HEX0[0]       ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.72 V              ; -0.0349 V           ; 0.173 V                              ; 0.1 V                                ; 2.72e-10 s                  ; 2.69e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.72 V             ; -0.0349 V          ; 0.173 V                             ; 0.1 V                               ; 2.72e-10 s                 ; 2.69e-10 s                 ; Yes                       ; Yes                       ;
+; HEX0[1]       ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.72 V              ; -0.0349 V           ; 0.173 V                              ; 0.1 V                                ; 2.72e-10 s                  ; 2.69e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.72 V             ; -0.0349 V          ; 0.173 V                             ; 0.1 V                               ; 2.72e-10 s                 ; 2.69e-10 s                 ; Yes                       ; Yes                       ;
+; HEX0[2]       ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.72 V              ; -0.0349 V           ; 0.173 V                              ; 0.1 V                                ; 2.72e-10 s                  ; 2.69e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.72 V             ; -0.0349 V          ; 0.173 V                             ; 0.1 V                               ; 2.72e-10 s                 ; 2.69e-10 s                 ; Yes                       ; Yes                       ;
+; HEX0[3]       ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.72 V              ; -0.0349 V           ; 0.173 V                              ; 0.1 V                                ; 2.72e-10 s                  ; 2.69e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.72 V             ; -0.0349 V          ; 0.173 V                             ; 0.1 V                               ; 2.72e-10 s                 ; 2.69e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_DCLK~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 2.22e-08 V                   ; 2.74 V              ; -0.06 V             ; 0.158 V                              ; 0.08 V                               ; 2.68e-10 s                  ; 2.19e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 2.22e-08 V                  ; 2.74 V             ; -0.06 V            ; 0.158 V                             ; 0.08 V                              ; 2.68e-10 s                 ; 2.19e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 3.54e-08 V                   ; 2.7 V               ; -0.00943 V          ; 0.276 V                              ; 0.035 V                              ; 3.19e-10 s                  ; 4.99e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 3.54e-08 V                  ; 2.7 V              ; -0.00943 V         ; 0.276 V                             ; 0.035 V                             ; 3.19e-10 s                 ; 4.99e-10 s                 ; No                        ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; CLK        ; CLK      ; 329      ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; CLK        ; CLK      ; 329      ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths                            ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 4     ; 4    ;
+; Unconstrained Input Port Paths  ; 23    ; 23   ;
+; Unconstrained Output Ports      ; 8     ; 8    ;
+; Unconstrained Output Port Paths ; 50    ; 50   ;
++---------------------------------+-------+------+
+
+
++------------------------------------+
+; TimeQuest Timing Analyzer Messages ;
++------------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II 32-bit TimeQuest Timing Analyzer
+    Info: Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
+    Info: Processing started: Mon Jun 23 14:18:11 2025
+Info: Command: quartus_sta ULA_Serial -c ULA_Serial
+Info: qsta_default_script.tcl version: #1
+Warning (20028): Parallel compilation is not licensed and has been disabled
+Info (21077): Core supply voltage is 1.2V
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Critical Warning (332012): Synopsys Design Constraints File file not found: 'ULA_Serial.sdc'. A Synopsys Design Constraints File is required by the TimeQuest Timing Analyzer to get proper timing constraints. Without it, the Compiler will not properly optimize the design.
+Info (332142): No user constrained base clocks found in the design. Calling "derive_clocks -period 1.0"
+Info (332105): Deriving Clocks
+    Info (332105): create_clock -period 1.000 -name CLK CLK
+Info (332143): No user constrained clock uncertainty found in the design. Calling "derive_clock_uncertainty"
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
+Info: Found TIMEQUEST_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow 1200mV 85C Model
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the TimeQuest Timing Analyzer.
+Info (332146): Worst-case setup slack is -2.663
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -2.663       -44.278 CLK 
+Info (332146): Worst-case hold slack is 0.433
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.433         0.000 CLK 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -3.000
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -3.000       -46.123 CLK 
+Info: Analyzing Slow 1200mV 0C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the TimeQuest Timing Analyzer.
+Info (332146): Worst-case setup slack is -2.411
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -2.411       -39.189 CLK 
+Info (332146): Worst-case hold slack is 0.383
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.383         0.000 CLK 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -3.000
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -3.000       -46.123 CLK 
+Info: Analyzing Fast 1200mV 0C Model
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in TimeQuest to see clock uncertainties.
+Critical Warning (332148): Timing requirements not met
+    Info (11105): For recommendations on closing timing, run Report Timing Closure Recommendations in the TimeQuest Timing Analyzer.
+Info (332146): Worst-case setup slack is -0.569
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -0.569        -7.191 CLK 
+Info (332146): Worst-case hold slack is 0.179
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):     0.179         0.000 CLK 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is -3.000
+    Info (332119):     Slack End Point TNS Clock 
+    Info (332119): ========= ============= =====================
+    Info (332119):    -3.000       -33.990 CLK 
+Info (332102): Design is not fully constrained for setup requirements
+Info (332102): Design is not fully constrained for hold requirements
+Info: Quartus II 32-bit TimeQuest Timing Analyzer was successful. 0 errors, 5 warnings
+    Info: Peak virtual memory: 374 megabytes
+    Info: Processing ended: Mon Jun 23 14:18:14 2025
+    Info: Elapsed time: 00:00:03
+    Info: Total CPU time (on all processors): 00:00:03
+
+

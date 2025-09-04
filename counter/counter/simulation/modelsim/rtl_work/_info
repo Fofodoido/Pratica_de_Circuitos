@@ -1,0 +1,193 @@
+m255
+K3
+13
+cModel Technology
+Z0 dF:\Projetos Quartus\counter\simulation\modelsim
+Ebcd_seven_seg
+Z1 w1750215049
+Z2 DPx4 ieee 11 numeric_std 0 22 O3PF8EB`?j9=z7KT`fn941
+Z3 DPx3 std 6 textio 0 22 5>J:;AW>W0[[dW0I6EN1Q0
+Z4 DPx4 ieee 14 std_logic_1164 0 22 5=aWaoGZSMWIcH0i^f`XF1
+Z5 dF:\Projetos Quartus\counter\simulation\modelsim
+Z6 8F:/Projetos Quartus/counter/bcd_seven_seg.vhd
+Z7 FF:/Projetos Quartus/counter/bcd_seven_seg.vhd
+l0
+L5
+VfPE0biK5hN2_bKZ3PdYQY1
+Z8 OV;C;10.1d;51
+31
+Z9 !s108 1750216582.378000
+Z10 !s90 -reportprogress|300|-93|F:/Projetos Quartus/counter/bcd_seven_seg.vhd|
+Z11 !s107 F:/Projetos Quartus/counter/bcd_seven_seg.vhd|
+Z12 o-93 -O0
+Z13 tExplicit 1
+!s100 8@[ShBIYLlSYWR4BAidUg0
+!i10b 1
+Artl
+R2
+R3
+R4
+DEx4 work 13 bcd_seven_seg 0 22 fPE0biK5hN2_bKZ3PdYQY1
+l14
+L13
+VcjAZg]cYOCSc?:jPa9B6O2
+R8
+31
+R9
+R10
+R11
+R12
+R13
+!s100 ;6oFTmROkIoBkThbMll`H1
+!i10b 1
+Ecounter
+Z14 w1750215031
+R2
+R3
+R4
+R5
+Z15 8F:/Projetos Quartus/counter/counter.vhd
+Z16 FF:/Projetos Quartus/counter/counter.vhd
+l0
+L5
+VXZ@BeEFXcAFglMf@=^T8^0
+R8
+31
+Z17 !s108 1750216513.664000
+Z18 !s90 -reportprogress|300|-93|F:/Projetos Quartus/counter/counter.vhd|
+Z19 !s107 F:/Projetos Quartus/counter/counter.vhd|
+R12
+R13
+!s100 E[aZXn5H1P40m8oY1a;Fn2
+!i10b 1
+Artl
+R2
+R3
+R4
+Z20 DEx4 work 7 counter 0 22 XZ@BeEFXcAFglMf@=^T8^0
+l30
+L17
+V16dYj;=oV7lC0F@B]A>^E0
+R8
+31
+R17
+R18
+R19
+R12
+R13
+!s100 GBB@Z[82VkJNUWl]AY@c<0
+!i10b 1
+Ecounter_4_digit_tb
+Z21 w1750215478
+R2
+R3
+R4
+R5
+Z22 8F:/Projetos Quartus/counter/counter_4_digit_tb.vhd
+Z23 FF:/Projetos Quartus/counter/counter_4_digit_tb.vhd
+l0
+L5
+VGOLW?=m9nZ=5P;kX>kNj22
+!s100 BHO_ZIRa2^YXAAZdN[Q3A3
+R8
+31
+!i10b 1
+Z24 !s108 1750216622.109000
+Z25 !s90 -reportprogress|300|-93|F:/Projetos Quartus/counter/counter_4_digit_tb.vhd|
+Z26 !s107 F:/Projetos Quartus/counter/counter_4_digit_tb.vhd|
+R12
+R13
+Asim
+R20
+R2
+R3
+R4
+DEx4 work 18 counter_4_digit_tb 0 22 GOLW?=m9nZ=5P;kX>kNj22
+l22
+L8
+V``>zTcCNbQ9Dzg5SQl03G2
+!s100 WRVQM=XF[lJ2d6a_H>D4X1
+R8
+31
+!i10b 1
+R24
+R25
+R26
+R12
+R13
+Ecounter_4_digt
+Z27 w1750214936
+R2
+R3
+R4
+R5
+Z28 8F:/Projetos Quartus/counter/counter_4.vhd
+Z29 FF:/Projetos Quartus/counter/counter_4.vhd
+l0
+L5
+V=cE;5OSFe?6:Rgg0mi^3f1
+R8
+31
+Z30 !s108 1750216564.115000
+Z31 !s90 -reportprogress|300|-93|F:/Projetos Quartus/counter/counter_4.vhd|
+Z32 !s107 F:/Projetos Quartus/counter/counter_4.vhd|
+R12
+R13
+!s100 Q3PE@TeSeiI5_R3fB?_hC0
+!i10b 1
+Artl
+R2
+R3
+R4
+DEx4 work 14 counter_4_digt 0 22 =cE;5OSFe?6:Rgg0mi^3f1
+l50
+L14
+VdXK0jh1>KefG<KzdU]0nl0
+R8
+31
+R30
+R31
+R32
+R12
+R13
+!s100 Pe`e@QoUNRQA62^zYal>S0
+!i10b 1
+Efour_digit_mux
+Z33 w1750215069
+Z34 DPx4 ieee 15 std_logic_arith 0 22 4`Y?g_lkdn;7UL9IiJck01
+Z35 DPx4 ieee 18 std_logic_unsigned 0 22 RYmj;=TK`k=k>D@Cz`zoB3
+R3
+R4
+R5
+Z36 8F:/Projetos Quartus/counter/four_digit_mux.vhd
+Z37 FF:/Projetos Quartus/counter/four_digit_mux.vhd
+l0
+L5
+VZC4P@2_5=;VA]WoR?fWA10
+R8
+31
+Z38 !s108 1750216598.369000
+Z39 !s90 -reportprogress|300|-93|F:/Projetos Quartus/counter/four_digit_mux.vhd|
+Z40 !s107 F:/Projetos Quartus/counter/four_digit_mux.vhd|
+R12
+R13
+!s100 K8VLjPKc0f?7cZ:l`lTaP0
+!i10b 1
+Aarch
+R34
+R35
+R3
+R4
+DEx4 work 14 four_digit_mux 0 22 ZC4P@2_5=;VA]WoR?fWA10
+l21
+L18
+V@CnV`XPPmF:YO0ICNgJPo0
+!s100 4FWOc]7PV]DRb>DYF^8MI3
+R8
+31
+R38
+R39
+R40
+R12
+R13
+!i10b 1

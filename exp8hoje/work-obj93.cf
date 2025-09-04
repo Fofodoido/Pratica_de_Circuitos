@@ -1,0 +1,7 @@
+v 4
+file . "ula.vhd" "bd2adde5d46cb2f62a6ac7770c1ccccf29dc788b" "20250219184546.783":
+  entity ula at 1( 0) + 0 on 33;
+  architecture rtl of ula at 20( 547) + 0 on 34;
+file . "tb_ula.vhd" "26f7fef9c8e851da1c4dade72a986416174797da" "20250219184616.652":
+  entity tb_ula at 1( 0) + 0 on 37;
+  architecture sim of tb_ula at 8( 100) + 0 on 38;

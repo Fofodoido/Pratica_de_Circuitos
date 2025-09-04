@@ -1,0 +1,14 @@
+vendor_name = ModelSim
+source_file = 1, C:/Users/Davi_fga/Documents/QuartusII/ALA2/Alarme_automotivo.vhd
+source_file = 1, C:/Users/Davi_fga/Documents/QuartusII/ALA2/TB_Alarme_automotivo.vhd
+source_file = 1, C:/Users/Davi_fga/Documents/QuartusII/ALA2/db/Alarme_automotivo.cbx.xml
+source_file = 1, c:/altera/13.0sp1/quartus/libraries/vhdl/ieee/prmtvs_b.vhd
+source_file = 1, c:/altera/13.0sp1/quartus/libraries/vhdl/ieee/prmtvs_p.vhd
+source_file = 1, c:/altera/13.0sp1/quartus/libraries/vhdl/ieee/timing_b.vhd
+source_file = 1, c:/altera/13.0sp1/quartus/libraries/vhdl/ieee/timing_p.vhd
+design_name = Alarme_automotivo
+instance = comp, \A~output\, A~output, Alarme_automotivo, 1
+instance = comp, \P~input\, P~input, Alarme_automotivo, 1
+instance = comp, \F~input\, F~input, Alarme_automotivo, 1
+instance = comp, \I~input\, I~input, Alarme_automotivo, 1
+instance = comp, \A~0\, A~0, Alarme_automotivo, 1

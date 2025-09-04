@@ -1,0 +1,32 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_std.all;
+
+entity clock_divider is
+    port (
+        clk     : in std_logic;
+        rst     : in std_logic;
+        clk_1hz : out std_logic
+    );
+end entity;
+
+architecture behavioral of clock_divider is
+    signal count   : unsigned(25 downto 0) := (others => '0');
+    signal clk_reg : std_logic := '0';
+begin
+    process(clk, rst)
+    begin
+        if rst = '1' then
+            count <= (others => '0');
+            clk_reg <= '0';
+        elsif rising_edge(clk) then
+            if count = 25000000 then
+                count <= (others => '0');
+                clk_reg <= not clk_reg;
+            else
+                count <= count + 1;
+            end if;
+        end if;
+    end process;
+    clk_1hz <= clk_reg;
+end architecture;

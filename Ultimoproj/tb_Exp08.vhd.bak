@@ -1,0 +1,90 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity Exp08_tb is
+end Exp08_tb;
+
+architecture Behavioral of Exp08_tb is
+    component Exp08
+        Port (
+            clk     : in  STD_LOGIC;
+            A       : in  STD_LOGIC;
+            B       : in  STD_LOGIC;
+            SS  : in  STD_LOGIC;
+            reset   : in  STD_LOGIC;
+            F       : out STD_LOGIC_VECTOR(6 downto 0);
+            c_out   : out STD_LOGIC;
+            over    : out STD_LOGIC;
+            S1      : out STD_LOGIC;
+            S0      : out STD_LOGIC
+        );
+    end component;
+
+    signal clk     : STD_LOGIC := '0';
+    signal A       : STD_LOGIC := '0';
+    signal B       : STD_LOGIC := '0';
+    signal SS  : STD_LOGIC := '0';
+    signal reset   : STD_LOGIC := '0';
+    signal F       : STD_LOGIC_VECTOR(6 downto 0);
+    signal c_out   : STD_LOGIC;
+    signal over    : STD_LOGIC;
+    signal S1      : STD_LOGIC;
+    signal S0      : STD_LOGIC;
+    
+    constant clk_period : time := 10 ns;
+    
+begin
+    uut: Exp08 port map (
+        clk => clk,
+        A => A,
+        B => B,
+        SS => SS,
+        reset => reset,
+        F => F,
+        c_out => c_out,
+        over => over,
+        S1 => S1,
+        S0 => S0
+    );
+
+    clk_process: process
+    begin
+        clk <= '0';
+        wait for clk_period/2;
+        clk <= '1';
+        wait for clk_period/2;
+    end process;
+
+    stim_proc: process
+    begin
+        -- Reset inicial
+        reset <= '1';
+        wait for clk_period*2;
+        reset <= '0';
+        wait for clk_period*2;
+        
+        -- Configura valores A=5 e B=3
+        for i in 1 to 5 loop
+            A <= '1'; wait for clk_period*4;
+            A <= '0'; wait for clk_period*4;
+        end loop;
+        
+        for i in 1 to 3 loop
+            B <= '1'; wait for clk_period*4;
+            B <= '0'; wait for clk_period*4;
+        end loop;
+        wait for clk_period*4;
+        
+        -- Testa todas as operações
+        for op in 1 to 4 loop
+            -- Pressiona botão SS para mudar operação
+            SS <= '1'; wait for clk_period*4;
+            SS <= '0'; wait for clk_period*8;
+            
+            -- Mantém operação por um tempo
+            wait for clk_period*16;
+        end loop;
+        
+        wait;
+    end process;
+end Behavioral;

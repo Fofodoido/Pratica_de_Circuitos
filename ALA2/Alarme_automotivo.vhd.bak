@@ -1,0 +1,19 @@
+
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+
+entity Alarme_automotivo is
+    Port (
+        P : in  STD_LOGIC;-- Porta (0 = fechada)
+        I : in  STD_LOGIC;-- Ignição (0 = desligada)
+        F : in  STD_LOGIC;-- Faróis (0 = apagados,)
+        A : out STD_LOGIC -- Alarme (0 = desligado)
+    );
+end Alarme_automotivo;
+
+architecture Logica of Alarme_automotivo is
+    signal not_I : STD_LOGIC;--(NOT I)
+begin
+    not_I <= NOT I;-- Porta NOT para inverter a ignição
+    A <= (F AND not_I) OR (P AND I);-- Lógica do alarme
+end Logica;

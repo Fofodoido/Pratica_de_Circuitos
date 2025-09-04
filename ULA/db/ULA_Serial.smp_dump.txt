@@ -1,0 +1,8 @@
+
+State Machine - |ULA_Serial|state
+Name state.COMPLETE state.INPUT_SS state.INPUT_B state.INPUT_A state.IDLE 
+state.IDLE 0 0 0 0 0 
+state.INPUT_A 0 0 0 1 1 
+state.INPUT_B 0 0 1 0 1 
+state.INPUT_SS 0 1 0 0 1 
+state.COMPLETE 1 0 0 0 1 

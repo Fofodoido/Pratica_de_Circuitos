@@ -1,0 +1,49 @@
+library ieee;
+use ieee.std_logic_1164.all;
+use ieee.numeric_bit.all; -- uso de unsigned e signed
+
+entity Exp08 is 
+	port(
+	A, B : in unsigned (3 downto 0);-- saidas A e B com 4 bits
+	SS : in std_logic_vector(1 downto 0);-- seleção
+	c_out, over : out std_logic-- overflow e carry out de saida
+	F : out unsigned(3 downto 0); -- Saida de 4 bits
+	);
+end entity Exp08;
+
+architecture Behavioral of Exp08 is
+    signal temp_F : STD_LOGIC_VECTOR (4 downto 0); -- bit extra para detectar overflow
+    signal arith_result : STD_LOGIC_VECTOR (4 downto 0);
+begin
+    process(A, B, SS, temp_F, arith_result)
+    begin
+        case SS is-- Modo Aritmético
+            when "00" =>  -- Soma A + B
+                arith_result <= ('0' & A) + ('0' & B);
+                temp_F <= arith_result(3 downto 0);
+                c_out <= arith_result(4);-- Detecção de overflow para soma
+                over <= (A(3) and B(3) and not arith_result(3)) or 
+                       (not A(3) and not B(3) and arith_result(3));
+            when "01" =>  -- Subtração A - B
+                arith_result <= ('0' & A) - ('0' & B);
+                temp_F <= arith_result(3 downto 0);
+                c_out <= arith_result(4);-- Detecção de overflow para subtração
+                over <= (A(3) and not B(3) and not arith_result(3)) or 
+                (not A(3) and B(3) and arith_result(3) -- Modo Lógico
+            when "10" =>  -- AND lógico
+                temp_F <= '0' & (A and B);
+                over <= '0';
+                c_out <= '0';
+            when "11" =>  -- OR lógico
+                temp_F <= '0' & (A or B);
+                over <= '0';
+                c_out <= '0';
+            when others =>
+                temp_F <= (others => '0');
+                over <= '0';
+                c_out <= '0';
+        end case;
+
+        F <= temp_F(3 downto 0);
+    end process;
+end Behavioral;

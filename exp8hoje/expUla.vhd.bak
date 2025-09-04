@@ -1,0 +1,59 @@
+library IEEE; use IEEE.std_logic_1164.all; use IEEE.numeric_std.all;
+
+entity ula_tb is end ula_tb;
+
+architecture tb of ula_tb is signal clk       : std_logic := '0'; signal rst       : std_logic := '0'; signal A, B      : std_logic := '0'; signal SEL       : std_logic := '0'; signal c_out     : std_logic; signal over      : std_logic; signal oper      : std_logic_vector(1 downto 0); signal display   : std_logic_vector(6 downto 0); signal anode     : std_logic_vector(3 downto 0);
+
+constant clk_period : time := 10 ns;
+
+begin -- Instância da ULA uut: entity work.ula port map ( clk     => clk, rst     => rst, A       => A, B       => B, SEL     => SEL, c_out   => c_out, over    => over, oper    => oper, display => display, anode   => anode );
+
+-- Processo de geração do clock
+clk_process: process
+begin
+    while now < 1000 ns loop
+        clk <= '0';
+        wait for clk_period / 2;
+        clk <= '1';
+        wait for clk_period / 2;
+    end loop;
+    wait;
+end process;
+
+-- Processo de estímulo
+stimulus: process
+begin
+    -- Reset
+    rst <= '0';
+    wait for 20 ns;
+    rst <= '1';
+    wait for 20 ns;
+    
+    -- Teste: Incrementar A
+    A <= '1';
+    wait for 20 ns;
+    A <= '0';
+    wait for 40 ns;
+    
+    -- Teste: Incrementar B
+    B <= '1';
+    wait for 20 ns;
+    B <= '0';
+    wait for 40 ns;
+    
+    -- Teste: Selecionar operações
+    SEL <= '1';
+    wait for 20 ns;
+    SEL <= '0';
+    wait for 40 ns;
+    
+    SEL <= '1';
+    wait for 20 ns;
+    SEL <= '0';
+    wait for 40 ns;
+    
+    -- Finaliza simulação
+    wait;
+end process;
+
+end tb;

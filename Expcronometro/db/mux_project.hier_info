@@ -1,0 +1,31 @@
+|mux_project
+sel[0] => Mux0.IN1
+sel[0] => Mux1.IN1
+sel[0] => Mux2.IN1
+sel[0] => Mux3.IN1
+sel[1] => Mux0.IN0
+sel[1] => Mux1.IN0
+sel[1] => Mux2.IN0
+sel[1] => Mux3.IN0
+in0[0] => Mux3.IN2
+in0[1] => Mux2.IN2
+in0[2] => Mux1.IN2
+in0[3] => Mux0.IN2
+in1[0] => Mux3.IN3
+in1[1] => Mux2.IN3
+in1[2] => Mux1.IN3
+in1[3] => Mux0.IN3
+in2[0] => Mux3.IN4
+in2[1] => Mux2.IN4
+in2[2] => Mux1.IN4
+in2[3] => Mux0.IN4
+in3[0] => Mux3.IN5
+in3[1] => Mux2.IN5
+in3[2] => Mux1.IN5
+in3[3] => Mux0.IN5
+outy[0] <= Mux3.DB_MAX_OUTPUT_PORT_TYPE
+outy[1] <= Mux2.DB_MAX_OUTPUT_PORT_TYPE
+outy[2] <= Mux1.DB_MAX_OUTPUT_PORT_TYPE
+outy[3] <= Mux0.DB_MAX_OUTPUT_PORT_TYPE
+
+

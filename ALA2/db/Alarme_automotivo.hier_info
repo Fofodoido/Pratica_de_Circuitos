@@ -1,0 +1,8 @@
+|Alarme_automotivo
+F => A.IN0
+I => A.IN1
+I => A.IN0
+P => A.IN1
+A <= A.DB_MAX_OUTPUT_PORT_TYPE
+
+

@@ -1,0 +1,81 @@
+# Reading C:/altera/13.0sp1/modelsim_ase/tcl/vsim/pref.tcl 
+# do ula2_run_msim_rtl_vhdl.do 
+# if {[file exists rtl_work]} {
+# 	vdel -lib rtl_work -all
+# }
+# vlib rtl_work
+# vmap work rtl_work
+# Copying C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# ** Warning: Copied C:\altera\13.0sp1\modelsim_ase\win32aloem/../modelsim.ini to modelsim.ini.
+#          Updated modelsim.ini.
+# 
+# vcom -93 -work work {C:/Users/Davi_fga/Documents/QuartusII/EXP08_2/ula2.vhd}
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity ula2
+# -- Compiling architecture rtl of ula2
+# 
+ vcom -93 C:/Users/Davi_fga/Documents/QuartusII/EXP08_2/ula2.vhd
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity ula2
+# -- Compiling architecture rtl of ula2
+vcom -93 C:/Users/Davi_fga/Documents/QuartusII/EXP08_2/tb_ula2.vh
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# ** Error: (vcom-7) Failed to open design unit file "C:/Users/Davi_fga/Documents/QuartusII/EXP08_2/tb_ula2.vh" in read mode.
+# 
+# No such file or directory. (errno = ENOENT)
+# C:/altera/13.0sp1/modelsim_ase/win32aloem/vcom failed.
+vcom -93 C:/Users/Davi_fga/Documents/QuartusII/EXP08_2/tb_ula2.vhd
+# Model Technology ModelSim ALTERA vcom 10.1d Compiler 2012.11 Nov  2 2012
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity tb_ula2
+# -- Compiling architecture sim of tb_ula2
+# -- Loading entity ula2
+vsim work.tb_ula2
+# vsim work.tb_ula2 
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.tb_ula2(sim)
+# Loading work.ula2(rtl)
+add wave *
+run 10000 ns
+# ** Note: Iniciando testes da ULA
+#    Time: 100 ns  Iteration: 0  Instance: /tb_ula2
+# ** Note: Teste 1: Soma básica (3 + 2)
+#    Time: 100 ns  Iteration: 0  Instance: /tb_ula2
+# ** Note: Teste 2: Overflow na soma (7 + 1)
+#    Time: 760 ns  Iteration: 0  Instance: /tb_ula2
+# ** Error: Falha em detectar overflow. Obtido: '0' Esperado: 1
+#    Time: 1660 ns  Iteration: 0  Instance: /tb_ula2
+# ** Note: Teste 3: Subtração básica (5 - 2)
+#    Time: 1660 ns  Iteration: 0  Instance: /tb_ula2
+# ** Note: Teste 4: Overflow na subtração (7 - (-1))
+#    Time: 2560 ns  Iteration: 0  Instance: /tb_ula2
+# ** Error: Falha em detectar overflow. Obtido: '0' Esperado: 1
+#    Time: 4660 ns  Iteration: 0  Instance: /tb_ula2
+# ** Note: Teste 5: Operação AND (12 AND 10)
+#    Time: 4660 ns  Iteration: 0  Instance: /tb_ula2
+# ** Error: Operação incorreta. Obtido: 0 Esperado: 10
+#    Time: 6840 ns  Iteration: 0  Instance: /tb_ula2
+# ** Note: Teste 6: Operação OR (12 OR 10)
+#    Time: 6840 ns  Iteration: 0  Instance: /tb_ula2
+# ** Error: Operação incorreta. Obtido: 0 Esperado: 11
+#    Time: 9100 ns  Iteration: 0  Instance: /tb_ula2
+# ** Error: Falhas encontradas: 4 erros
+#    Time: 9100 ns  Iteration: 0  Instance: /tb_ula2
+run 1000 ns
+run 100000 ns
+run 10000 ns
